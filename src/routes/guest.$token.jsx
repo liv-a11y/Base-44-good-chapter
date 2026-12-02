@@ -76,19 +76,27 @@ function GuestChapter() {
         ) : null}
 
         {chapter.items.length ? (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {chapter.items.map((item, index) => (
-              <GuestItem
-                key={item.id}
-                item={item}
-                index={index}
-                open={chapter.open}
-                checkoutReady={Boolean(chapter.checkout_ready)}
-                onClaim={onClaim}
-                onContribute={onContribute}
-              />
-            ))}
-          </div>
+          <>
+            <div className="mt-12 flex items-baseline justify-between gap-4 border-t border-ink pt-4">
+              <p className="gc-label text-ink/55">The list</p>
+              <p className="gc-spec text-ink/50">
+                {chapter.items.length} {chapter.items.length === 1 ? "thing" : "things"}
+              </p>
+            </div>
+            <div className="mt-6 grid gap-6">
+              {chapter.items.map((item, index) => (
+                <GuestItem
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  open={chapter.open}
+                  checkoutReady={Boolean(chapter.checkout_ready)}
+                  onClaim={onClaim}
+                  onContribute={onContribute}
+                />
+              ))}
+            </div>
+          </>
         ) : (
           <p className="mt-12 border-t border-ink/25 pt-6 text-[21px] leading-[1.4] text-ink/80">
             There is nothing to give from this chapter yet.
