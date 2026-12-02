@@ -1,6 +1,22 @@
-import { isCheckoutPaid } from "@/lib/payments";
+import { checkoutState } from "@/lib/payments";
 
 const rowsOf = (page) => page?.items ?? page ?? [];
+
+/** How long one guest's open checkout holds an individual item. */
+export const CHECKOUT_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** After this a purchase the provider never settled is treated as gone. */
+const ABANDONED_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** A checkout just opened has not reached the provider yet. Give it this long. */
+const MISSING_MS = 60 * 60 * 1000;
+
+const age = (row) => Date.now() - new Date(row.created_date).getTime();
+
+export const openedRecently = (row) => {
+  const opened = age(row);
+  return Number.isFinite(opened) && opened < CHECKOUT_WINDOW_MS;
+};
 
 /**
  * Marks one contribution paid and, when it bought a whole item, takes that item.
@@ -24,17 +40,41 @@ const grant = async (service, row) => {
     display_name: row.display_name || "",
     claimed_at: new Date().toISOString(),
   });
+
+  // The money is in, so the item is no longer just approved: it is given.
+  const item = await service.entities.Item.get(row.item_id).catch((error) => {
+    if (error?.status === 404) return null;
+    throw error;
+  });
+  if (item && item.status !== "given") {
+    await service.entities.Item.update(item.id, { status: "given" });
+  }
 };
 
-/** Only the provider's answer counts. A checkout left open stays pending. */
+/**
+ * Only the provider's answer counts. A checkout left open stays pending until
+ * its window closes; one that never reached the provider is closed right away.
+ */
 const settle = async (service, rows) => {
   let settled = 0;
 
   for (const row of rows) {
-    if (row.status !== "pending" || !row.payment_reference) continue;
-    if (!(await isCheckoutPaid(service, row.payment_reference))) continue;
-    await grant(service, row);
-    settled += 1;
+    if (row.status !== "pending") continue;
+
+    const state = await checkoutState(service, row.payment_reference);
+
+    if (state === "paid") {
+      await grant(service, row);
+      settled += 1;
+      continue;
+    }
+
+    // No purchase at all means nothing was taken, once the checkout has had
+    // time to reach the provider. One the provider still has open gets a week.
+    const expired = state === "none" ? age(row) > MISSING_MS : age(row) > ABANDONED_MS;
+    if (expired) {
+      await service.entities.Contribution.update(row.id, { status: "failed" });
+    }
   }
 
   return settled;
@@ -51,6 +91,9 @@ export const settleGuestContributions = async (service, guestId) => {
 
 /** Every open checkout, for the payment event that arrives whether or not the guest came back. */
 export const sweepPendingContributions = async (service) => {
-  const page = await service.entities.Contribution.filter({ status: "pending" }, { limit: 100 });
+  const page = await service.entities.Contribution.filter(
+    { status: "pending" },
+    { sort: "created_date", limit: 100 },
+  );
   return settle(service, rowsOf(page));
 };

@@ -8,6 +8,7 @@ import {
   personSaidYes,
 } from "@/lib/guest-fns";
 import { createPaymentSession } from "@/lib/payments";
+import { openedRecently } from "@/lib/contributions";
 
 const money = (value) => Math.round((Number(value) || 0) * 100) / 100;
 
@@ -66,6 +67,17 @@ export const startGuestCheckout = createServerFn({ method: "POST" })
     } else {
       const takenPage = await service.entities.Claim.filter({ item_id: item.id }, { limit: 1 });
       if ((takenPage.items ?? takenPage).length) return { ok: false, reason: "taken" };
+
+      // Another guest may already have a checkout open on this one thing. Two
+      // people cannot both pay for it, so it waits out their window.
+      const heldPage = await service.entities.Contribution.filter(
+        { item_id: item.id, status: "pending" },
+        { limit: 5 },
+      );
+      const held = (heldPage.items ?? heldPage).some(
+        (row) => row.guest_id !== guest.id && openedRecently(row),
+      );
+      if (held) return { ok: false, reason: "taken" };
 
       amount = money(item.price);
       if (!amount || amount < 1) return { ok: false, reason: "amount" };

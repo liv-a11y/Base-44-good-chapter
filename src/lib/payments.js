@@ -15,11 +15,18 @@ export const createPaymentSession = async (service, { amount, itemName, successP
   return { reference: checkout.checkout_id, url: checkout.redirect_url };
 };
 
-/** Asks the provider whether one checkout was really paid. */
-export const isCheckoutPaid = async (service, checkoutId) => {
-  if (!checkoutId) return false;
+/**
+ * What the provider says about one checkout. "paid" is the only answer that
+ * moves money. "none" means no purchase exists: the guest never finished, and
+ * nothing was taken.
+ */
+export const checkoutState = async (service, checkoutId) => {
+  if (!checkoutId) return "none";
 
   const purchases = await service.payments.listPurchases({ checkout_id: checkoutId });
   const rows = purchases?.items ?? purchases ?? [];
-  return rows[0]?.status === "paid";
+  const status = rows[0]?.status;
+
+  if (status === "paid") return "paid";
+  return status ? "open" : "none";
 };
