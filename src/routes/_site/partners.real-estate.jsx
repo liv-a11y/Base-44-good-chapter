@@ -24,7 +24,7 @@ function RealEstatePage() {
       <section className="site-container grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
         <div>
           <p className="eyebrow text-emphasis">Real estate agents</p>
-          <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">Nobody wants another branded cutting board.</h1>
+          <h1 className="mt-6 max-w-[16ch] text-[34px] leading-[1.04] sm:text-[52px]">Nobody wants another branded cutting board.</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">Your buyer just spent their savings on a down payment. They are sitting in an empty house with boxes and no lamps. A pen with your number on it is not the moment.</p>
           <p className="mt-6 max-w-xl font-display text-2xl leading-snug">You anchor the first real object. Their friends fill the rest of the house.</p>
         </div>
@@ -35,19 +35,25 @@ function RealEstatePage() {
           <p className="eyebrow text-emphasis">How it works</p>
           <h2 className="mt-4 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">Closing day is a big chapter. The gift should live in the room, not a junk drawer.</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {steps.map(([n, t, c]) => (<div key={n} className="border-t-2 border-foreground pt-5">
-                <span className="font-display text-4xl text-primary">{n}</span>
-                <h3 className="mt-5 font-display text-2xl">{t}</h3>
-                <p className="mt-3 text-[17px] leading-[1.5] text-muted-foreground">{c}</p>
+            {steps.map(([n, t, c]) => (<div key={n} className="border-t border-ink pt-5">
+                <span className="gc-spec text-ink/55">{n}</span>
+                <h3 className="mt-3 text-[24px] leading-[1.1]">{t}</h3>
+                <p className="mt-3 text-[17px] leading-[1.45] text-ink/85">{c}</p>
               </div>))}
           </div>
         </div>
       </section>
       <SharingAccordion />
-      <section className="border-t-2 border-foreground"><div className="site-container py-14">
-        <p className="max-w-xl text-lg leading-relaxed">You get remembered for taste, not a logo. Your buyer gets a home that feels like theirs.</p>
-        <Link to="/first-place" className="mr-3 mt-6 inline-flex rounded-[4px] border-2 border-foreground px-5 py-3 font-medium text-[14px] hover:bg-foreground hover:text-background">See a sample chapter</Link>
-        <Link to="/" className="mt-6 inline-flex rounded-[4px] border-2 border-primary bg-primary px-5 py-3 font-medium text-[14px] text-primary-foreground hover:bg-foreground hover:text-background">Request an invite</Link>
+      <section className="border-t border-ink"><div className="site-container py-14 md:py-20">
+        <p className="max-w-[30ch] text-[26px] leading-[1.1] sm:text-[34px]">You get remembered for taste, not a logo. Your buyer gets a home that feels like theirs.</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Link to="/" className="gc-btn">
+            <span className="gc-btn-label">Request an invite</span>
+          </Link>
+          <Link to="/first-place" className="text-[18px] underline underline-offset-[6px] hover:text-cobalt">
+            See a sample chapter
+          </Link>
+        </div>
       </div></section>
     </>);
 }

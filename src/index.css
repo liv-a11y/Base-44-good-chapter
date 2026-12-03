@@ -158,6 +158,29 @@
     cursor: not-allowed;
   }
 
+  /* Quiet: the same shape, outlined, for the second action on a screen. */
+  .gc-btn--quiet {
+    background: transparent;
+    color: #651c1a;
+    border: 1.5px solid #651c1a;
+  }
+
+  .gc-btn--quiet:hover:not(:disabled) {
+    background: #651c1a;
+    color: #f8ebda;
+  }
+
+  /* Reverse: on an ink band, where cobalt would sink. */
+  .gc-btn--reverse {
+    background: #f8ebda;
+    color: #651c1a;
+  }
+
+  .gc-btn--reverse:hover:not(:disabled) {
+    background: #284cd6;
+    color: #f8ebda;
+  }
+
   .gc-btn-label {
     display: inline-flex;
     align-items: center;

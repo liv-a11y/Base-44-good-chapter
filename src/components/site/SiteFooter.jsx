@@ -4,6 +4,7 @@ import Wordmark from "@/components/site/Wordmark";
 const SITE_LINKS = [
   { label: "Our why", to: "/read" },
   { label: "Giving back", to: "/giving" },
+  { label: "Who sees what", to: "/partners/roles" },
   { label: "Partners", to: "/partners" },
   { label: "Employers", to: "/partners/employers" },
   { label: "Real estate", to: "/partners/real-estate" },
