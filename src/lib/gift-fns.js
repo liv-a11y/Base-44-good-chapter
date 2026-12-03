@@ -53,6 +53,24 @@ const GAPS = {
   required: ["gaps"],
 };
 
+const CHOICE = {
+  type: "object",
+  properties: {
+    picks: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          index: { type: "number" },
+          why: { type: "string" },
+        },
+        required: ["index", "why"],
+      },
+    },
+  },
+  required: ["picks"],
+};
+
 const aboutPerson = (data) => `- The chapter: ${data.chapterType || "not said"}
 - What they always wear: ${data.alwaysWears || "not said"}
 - What they rewatch: ${data.rewatches || "not said"}
@@ -79,7 +97,7 @@ ${aboutPerson(data)}
 Things earlier chapters asked for and the shop does not carry, most asked first. This is a signal of what chapters like this one need, never a list to repeat:
 ${historyLines(recurring)}
 
-Return exactly four searches. Each is two to four words naming an object plus a material, a colour, or a use, the way a shop labels a product. Concrete and buyable, and the kind of thing this shop could plausibly stock today. No brand names. No people's names. Nothing over the money per thing.
+Return exactly six searches. Each is two to four words naming an object plus a material, a colour, or a use, the way a shop labels a product. Concrete and buyable, and the kind of thing this shop could plausibly stock today. No brand names. No people's names. Nothing over the money per thing.
 
 For each search, also write one short sentence of at most ten words saying why it suits this person, in the voice of someone who listened carefully. Plain sentences ending with a period. Never use em dashes. Never mention AI.`;
 
@@ -102,6 +120,25 @@ Rules:
 - Give up to four search phrases a buyer would type to source it. Three words or fewer each.
 - Never repeat a concept from the list above word for word.
 - Never use em dashes. Never mention AI. Never claim the shop has this today.`;
+
+const buildPickPrompt = (data, shelf) => `You are choosing the eight objects in one person's chapter, from a shop's own shelf. Every object must come from the shelf below.
+
+About the person:
+${aboutPerson(data)}
+
+The shelf, numbered. None of it was chosen for this person yet:
+${shelf.map((product, index) => `${index + 1}. ${product.name}, $${product.price}`).join("\n")}
+
+Choose eight, in the order a person should meet them: the one that carries the chapter first, then the ones that fill in around it.
+
+For each choice:
+- index: the shelf number
+- why: one sentence of at most eighteen words saying why this object suits this person. Name one specific thing they said or always do, then the object. Not a compliment, not a category, not a line that would fit anyone.
+
+Rules:
+- Use each number once. Never name an object that is not on the shelf.
+- If the shelf holds fewer than eight you would stand behind, choose only those and stop.
+- Plain sentences ending with a period. Never use em dashes. Never mention AI.`;
 
 const total = (data) =>
   [data.alwaysWears, data.rewatches, data.neverBuys, data.anchorIdea]
@@ -147,6 +184,58 @@ async function nameGaps(service, data, recurring, thin) {
     .slice(0, GAP_LIMIT);
 }
 
+/** How much of the shop one chapter is read against. */
+const SHELF_LIMIT = 24;
+
+/**
+ * The eight are read as a set, not taken in the order the shop returned them:
+ * one pass over the whole shelf, ordered the way a person should meet it, each
+ * with the reason it suits this person. Every number is checked against the
+ * shelf, so nothing the shop does not carry can get in.
+ */
+async function deepen(service, data, pool) {
+  const shelf = pool.slice(0, SHELF_LIMIT);
+  if (!shelf.length) return [];
+
+  let picks = [];
+  try {
+    const plan = await service.integrations.Core.InvokeLLM({
+      prompt: buildPickPrompt(data, shelf),
+      response_json_schema: CHOICE,
+    });
+    picks = Array.isArray(plan?.picks) ? plan.picks : [];
+  } catch {
+    picks = [];
+  }
+
+  const used = new Set();
+  const chosen = [];
+
+  for (const pick of picks) {
+    const at = Math.round(Number(pick?.index));
+    if (!Number.isFinite(at) || at < 1 || at > shelf.length) continue;
+    const product = shelf[at - 1];
+    if (used.has(product.id)) continue;
+    used.add(product.id);
+    chosen.push({
+      ...product,
+      why: String(pick?.why || product.why || "").trim().slice(0, 200),
+    });
+    if (chosen.length >= EIGHT) break;
+  }
+
+  // A read that comes back short is topped up from the shelf in order, so the
+  // panel never thins out just because the model had less to say.
+  for (const product of shelf) {
+    if (chosen.length >= EIGHT) break;
+    if (used.has(product.id)) continue;
+    used.add(product.id);
+    chosen.push(product);
+  }
+
+  return chosen;
+}
+
 /**
  * Eight things from the store, chosen from what the starter has answered so
  * far, plus the concepts the shop could not answer. Suggestions only: nothing
@@ -190,7 +279,7 @@ export const suggestGifts = createServerFn({ method: "POST" })
         why: String(row?.why || "").trim().slice(0, 200),
       }))
       .filter((row) => row.query)
-      .slice(0, 4);
+      .slice(0, 6);
 
     if (!clean.length) return { connected: true, items: [], gaps: [], recurring };
 
@@ -198,40 +287,37 @@ export const suggestGifts = createServerFn({ method: "POST" })
       clean.map(async (search) => ({
         query: search.query,
         why: search.why,
-        products: await searchProducts(search.query, 3),
+        products: await searchProducts(search.query, 4),
       })),
     );
 
-    // Round robin, so all four searches show up rather than the first one
-    // filling the panel. Spares stay in line when a price is over the budget.
+    // Round robin, so every search shows up rather than the first one filling
+    // the shelf. Spares stay in line when a price is over the budget.
     const depth = Math.max(0, ...found.map((group) => group.products.length));
-    const candidates = [];
+    const cap = data.cap ?? 0;
+    const seen = new Set();
+    let pool = [];
+
     for (let index = 0; index < depth; index += 1) {
       found.forEach((group) => {
-        if (group.products[index]) candidates.push({ ...group.products[index], why: group.why });
+        const product = group.products[index];
+        if (!product || seen.has(product.id)) return;
+        if (cap > 0 && product.price > cap) return;
+        seen.add(product.id);
+        pool.push({ ...product, why: group.why });
       });
     }
 
-    const cap = data.cap ?? 0;
-    const seen = new Set();
-    let items = [];
-
-    for (const product of candidates) {
-      if (items.length >= EIGHT) break;
-      if (seen.has(product.id)) continue;
-      if (cap > 0 && product.price > cap) continue;
-      seen.add(product.id);
-      items.push(product);
-    }
-
-    // A shop that carries nothing matching the searches still has a shelf. Show
-    // what it sells rather than an empty panel.
-    if (!items.length) {
-      const shelf = await browseProducts(EIGHT);
-      items = shelf
+    // A shop that carries nothing matching the searches still has a shelf, and
+    // it is read the same way, so nothing comes back without a reason.
+    if (!pool.length) {
+      const shelf = await browseProducts(EIGHT * 2);
+      pool = shelf
         .filter((product) => !cap || product.price <= cap)
         .map((product) => ({ ...product, why: "" }));
     }
+
+    const items = await deepen(service, data, pool);
 
     // Where the shop came up short, name the thing it should carry. Bounded to
     // two concepts, and kept apart from the eight.

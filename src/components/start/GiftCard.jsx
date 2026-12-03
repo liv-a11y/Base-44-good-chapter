@@ -35,7 +35,7 @@ export default function GiftCard({ item, index }) {
         <p className="gc-spec text-ink/55">{money(item.price)}</p>
         <h3 className="mt-1 font-heading text-[16px] leading-[1.15]">{item.name}</h3>
         {item.why ? (
-          <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.35] text-ink/60">{item.why}</p>
+          <p className="mt-1.5 text-[13.5px] leading-[1.4] text-ink/65">{item.why}</p>
         ) : null}
         <p className="gc-label mt-2 truncate text-ink/40">{item.source || "From the shop"}</p>
       </div>
