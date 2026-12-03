@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { paymentsReady } from "@/lib/payments";
 import { settleGuestContributions } from "@/lib/contributions";
+import { LIST_MAX } from "@/lib/chapter-list";
 
 /** Guests only ever see a chapter once it has gone out to them. */
 export const OPEN_STATE = "sent_to_guests";
@@ -44,7 +45,7 @@ export const getGuestChapter = createServerFn({ method: "GET" })
 
     const itemPage = await service.entities.Item.filter(
       { chapter_id: chapter.id },
-      { sort: "position", limit: 8 },
+      { sort: "position", limit: LIST_MAX },
     );
     const claimPage = await service.entities.Claim.filter(
       { chapter_id: chapter.id },
@@ -174,7 +175,7 @@ export const getGuestIdeas = createServerFn({ method: "GET" })
 
     const itemPage = await service.entities.Item.filter(
       { chapter_id: chapter.id },
-      { sort: "position", limit: 8 },
+      { sort: "position", limit: LIST_MAX },
     );
     const approved = (itemPage.items ?? itemPage).filter((item) =>
       VISIBLE.includes(item.status),
@@ -188,7 +189,7 @@ export const getGuestIdeas = createServerFn({ method: "GET" })
       chapter.rewatches ? `What ${first} rewatches: ${short(chapter.rewatches, 200)}` : "",
       chapter.never_buys ? `What ${first} would never buy: ${short(chapter.never_buys, 200)}` : "",
       chapter.anchor_idea ? `The starter's own anchor idea: ${short(chapter.anchor_idea, 120)}` : "",
-      `The eight already approved: ${approved
+      `The list already approved: ${approved
         .map((item) => `${item.name} (${short(item.why, 120)})`)
         .join("; ")}`,
       "Give exactly three ideas for something this guest could give on top of those. Each is one real object a person can buy.",

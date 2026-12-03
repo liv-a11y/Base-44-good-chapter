@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
 import { guestInvitationEmail, personLinkEmail } from "@/lib/emails";
 import { readPhrases } from "@/lib/idea-fns";
+import { LIST_MAX, LIST_MIN } from "@/lib/chapter-list";
 import { newToken } from "@/lib/tokens";
 
 /** The chapter lifecycle, in the only order the desk can walk it. */
@@ -13,8 +14,6 @@ const NEXT_STATE = {
   with_person_guests: "sent_to_guests",
   sent_to_guests: "closed",
 };
-
-const EIGHT = 8;
 
 const daysIn = (from) =>
   Math.max(0, Math.floor((Date.now() - new Date(from || Date.now()).getTime()) / 86400000));
@@ -110,6 +109,7 @@ export const getChapter = createServerFn({ method: "GET" })
           source: item.source || "",
           source_url: item.source_url || "",
           why: item.why || "",
+          kind: item.kind || "carries",
           status: item.status,
           giving_mode: item.giving_mode === "pool" ? "pool" : "individual",
           pool_target: item.pool_target ?? 0,
@@ -149,6 +149,7 @@ const itemFields = z.object({
   price: z.number().min(0).max(100000),
   source_url: z.string().trim().max(600),
   why: z.string().trim().min(1).max(600),
+  kind: z.enum(["carries", "relief", "ongoing"]).optional(),
 });
 
 export const addItem = createServerFn({ method: "POST" })
@@ -162,8 +163,8 @@ export const addItem = createServerFn({ method: "POST" })
       { limit: 20 },
     );
     const rows = existing.items ?? existing;
-    if (rows.length >= EIGHT) {
-      throw Object.assign(new Error("Eight is the limit"), { status: 400 });
+    if (rows.length >= LIST_MAX) {
+      throw Object.assign(new Error(`${LIST_MAX} is the limit`), { status: 400 });
     }
 
     return service.entities.Item.create({
@@ -175,6 +176,7 @@ export const addItem = createServerFn({ method: "POST" })
       source: hostOf(data.source_url),
       source_url: data.source_url,
       why: data.why,
+      kind: data.kind ?? "carries",
       status: "proposed",
     });
   });
@@ -234,7 +236,7 @@ export const reorderItems = createServerFn({ method: "POST" })
   .validator(
     z.object({
       chapter_id: z.string().min(1),
-      ids: z.array(z.string().min(1)).min(1).max(EIGHT),
+      ids: z.array(z.string().min(1)).min(1).max(LIST_MAX),
     }),
   )
   .handler(async ({ data, context }) => {
@@ -276,6 +278,7 @@ export const replaceItem = createServerFn({ method: "POST" })
       source: hostOf(data.source_url),
       source_url: data.source_url,
       why: data.why,
+      kind: data.kind ?? "carries",
       status: "edited",
     });
 
@@ -400,10 +403,11 @@ export const advanceChapter = createServerFn({ method: "POST" })
         { limit: 20 },
       );
       const rows = existing.items ?? existing;
-      if (rows.length !== EIGHT) {
-        throw Object.assign(new Error("A chapter goes to the person with eight items"), {
-          status: 400,
-        });
+      if (rows.length < LIST_MIN || rows.length > LIST_MAX) {
+        throw Object.assign(
+          new Error(`A chapter goes to the person with ${LIST_MIN} to ${LIST_MAX} items`),
+          { status: 400 },
+        );
       }
     }
 

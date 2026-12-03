@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
-
-const EIGHT = 8;
+import { LIST_MAX } from "@/lib/chapter-list";
 
 /** Only the curator works here. Entity rules already gate the desk; this is the door. */
 const serviceFor = (context) => {
@@ -203,8 +202,8 @@ export const useProductInChapter = createServerFn({ method: "POST" })
       { limit: 20 },
     );
     const rows = pageOf(existing);
-    if (rows.length >= EIGHT) {
-      throw Object.assign(new Error("Eight is the limit"), { status: 400 });
+    if (rows.length >= LIST_MAX) {
+      throw Object.assign(new Error(`${LIST_MAX} is the limit`), { status: 400 });
     }
 
     const sourceUrl = product.affiliate_url || product.product_url || "";

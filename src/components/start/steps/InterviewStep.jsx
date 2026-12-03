@@ -26,7 +26,7 @@ export default function InterviewStep({ form, update, onNext, onBack }) {
       <h1 className="mt-4 text-[clamp(30px,4.4vw,48px)]">Anything else only you would know?</h1>
       <p className="mt-4 max-w-[44ch] text-[21px] leading-[1.38] text-ink/85">
         A few questions about {person}. What comes back is an idea, not the chapter. A curator still
-        builds all eight, and {person} approves every one.
+        builds the whole list, and {person} approves every one.
       </p>
 
       <div className="mt-8 border border-ink bg-linen/40 p-4 sm:p-5">

@@ -55,7 +55,7 @@ export default function DecisionScreen({ chapter, token, answer }) {
           <>
             <h1 className="gc-loud mt-4 text-[clamp(40px,8vw,76px)]">say yes, or send it back.</h1>
             <p className="mt-6 max-w-[46ch] text-[21px] leading-[1.38] text-ink/85">
-              {starter} started this chapter for you. Eight things, chosen one at a time, each with
+              {starter} started this chapter for you. A short list, chosen one at a time, each with
               the reason it was chosen.
             </p>
             <p className="mt-4 max-w-[46ch] text-[21px] leading-[1.38] text-ink/85">

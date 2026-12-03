@@ -1,6 +1,6 @@
 /**
  * Gaps kept from earlier chapters. Shared learning: it tells the shop what to
- * look for, and it never becomes one of this chapter's eight.
+ * look for, and it never becomes one of this chapter's items.
  */
 export default function RecurringGaps({ rows }) {
   if (!rows.length) return null;

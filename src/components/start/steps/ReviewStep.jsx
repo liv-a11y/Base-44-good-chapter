@@ -13,7 +13,7 @@ export default function ReviewStep({
     <StartQuestion
       label="Before it goes in"
       question="What the shop could not answer."
-      hint="Keep what belongs here, or go back and change an answer. These stay ideas: the curator builds the eight by hand, and the person approves every one."
+      hint="Keep what belongs here, or go back and change an answer. These stay ideas: the curator builds the list by hand, and the person approves every one."
       nextLabel="Send the chapter in"
       submitting={submitting}
       onSubmit={onNext}

@@ -100,7 +100,7 @@ function UnsubscribePage() {
       </main>
 
       <p className="gc-label mx-auto w-full max-w-[560px] text-ink/35">
-        Eight things, chosen by hand, for one person. Good Chapter Co.
+        A short list, chosen by hand, for one person. Good Chapter Co.
       </p>
     </div>
   );

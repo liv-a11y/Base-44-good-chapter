@@ -7,7 +7,7 @@ import PoolForm from "@/components/guest/PoolForm";
 
 const money = (value) => (value == null ? "" : `$${Number(value).toLocaleString("en-US")}`);
 
-/** One of the eight that the person approved, with a guest's way to give it. */
+/** One of the list the person approved, with a guest's way to give it. */
 export default function GuestItem({ item, index, open, checkoutReady, onClaim, onContribute }) {
   const [claim, setClaim] = useState(item.claim);
   const [asking, setAsking] = useState(false);

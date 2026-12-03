@@ -14,7 +14,7 @@ export default function ChapterIdeas({ ideas }) {
       </div>
       <p className="mt-2 max-w-[52ch] text-[15px] leading-[1.4] text-ink/55">
         What this chapter needed and the shop did not carry. Ideas only. None of them are in the
-        eight.
+        list.
       </p>
       <div className="mt-3 space-y-3">
         {ideas.map((idea) => (

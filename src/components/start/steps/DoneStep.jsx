@@ -21,8 +21,8 @@ export default function DoneStep({ result, form, onRestart }) {
       <h1 className="gc-loud mt-7 text-[clamp(34px,5vw,52px)]">that is the whole ask.</h1>
 
       <p className="mt-5 max-w-[42ch] text-[21px] leading-[1.38] text-ink/85">
-        The chapter is with the curator now. Eight things get chosen by hand, with a reason written
-        next to each one.
+        The chapter is with the curator now. A short list gets chosen by hand, with a reason
+        written next to each one.
       </p>
 
       <div className="mt-9 border border-ink bg-paper">

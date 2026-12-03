@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
 import { REPLACE_REASONS } from "@/lib/replace-reasons";
+import { ITEM_KINDS } from "@/lib/chapter-list";
 
 const labelCls = "gc-label mb-1 block text-ink/50";
 
@@ -13,6 +14,7 @@ export default function ItemDialog({ mode, item, saving, onClose, onSubmit }) {
     price: item?.price != null ? String(item.price) : "",
     source_url: item?.source_url || "",
     why: item?.why || "",
+    kind: item?.kind || "carries",
     reason_code: "",
     note: "",
   });
@@ -52,6 +54,7 @@ export default function ItemDialog({ mode, item, saving, onClose, onSubmit }) {
       price,
       source_url: form.source_url.trim(),
       why: form.why.trim(),
+      kind: form.kind,
       reason_code: form.reason_code,
       note: form.note.trim(),
     });
@@ -149,6 +152,24 @@ export default function ItemDialog({ mode, item, saving, onClose, onSubmit }) {
               maxLength={600}
               placeholder="One or two sentences, in plain words."
             />
+          </div>
+
+          <div>
+            <label className={labelCls} htmlFor="item-kind">
+              What it does
+            </label>
+            <select
+              id="item-kind"
+              className="gc-input"
+              value={form.kind}
+              onChange={(event) => set({ kind: event.target.value })}
+            >
+              {ITEM_KINDS.map((kind) => (
+                <option key={kind.value} value={kind.value}>
+                  {kind.label}
+                </option>
+              ))}
+            </select>
           </div>
 
           {mode === "replace" ? (

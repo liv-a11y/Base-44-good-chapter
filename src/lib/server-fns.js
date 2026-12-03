@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { BUDGET_PATHS, CHAPTER_TYPES } from "@/lib/chapter-types";
-
-const EIGHT = 8;
+import { LIST_MAX } from "@/lib/chapter-list";
 
 const APP_URL = "https://goodchaptercollective.com";
 
@@ -61,7 +60,7 @@ const newChapter = z.object({
   starterName: z.string().trim().min(1).max(80),
   starterEmail: email,
   guests: z.array(guest).max(40),
-  items: z.array(suggestion).max(EIGHT).optional(),
+  items: z.array(suggestion).max(LIST_MAX).optional(),
   gaps: z.array(gapConcept).max(4).optional(),
 });
 
@@ -160,7 +159,7 @@ export const startChapter = createServerFn({ method: "POST" })
     // the curator reads and can replace each one before the person sees it.
     if (data.items?.length) {
       await service.entities.Item.bulkCreate(
-        data.items.slice(0, EIGHT).map((row, index) => ({
+        data.items.slice(0, LIST_MAX).map((row, index) => ({
           chapter_id: chapter.id,
           position: index + 1,
           name: row.name,
@@ -211,7 +210,7 @@ export const getSampleChapter = createServerFn({ method: "GET" }).handler(async 
 
   const items = await service.entities.Item.filter(
     { chapter_id: chapter.id },
-    { sort: "position", limit: 8 },
+    { sort: "position", limit: LIST_MAX },
   );
   const rows = items.items ?? items;
 
@@ -247,7 +246,7 @@ export const getChapterByToken = createServerFn({ method: "GET" })
 
     const itemPage = await service.entities.Item.filter(
       { chapter_id: chapter.id },
-      { sort: "position", limit: EIGHT },
+      { sort: "position", limit: LIST_MAX },
     );
 
     const decision = chapter.person_decision || "pending";

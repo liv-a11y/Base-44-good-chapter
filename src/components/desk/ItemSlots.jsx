@@ -8,8 +8,8 @@ import { addItem, replaceItem, reorderItems } from "@/lib/curator-fns";
 import ItemDialog from "@/components/desk/ItemDialog";
 import ShopSearch from "@/components/desk/ShopSearch";
 import GivingControl from "@/components/desk/GivingControl";
-
-const EIGHT = 8;
+import MixStrip from "@/components/desk/MixStrip";
+import { KIND_LABEL, LIST_MAX, LIST_MIN } from "@/lib/chapter-list";
 
 const money = (value) => (value == null ? "No price" : `$${value}`);
 
@@ -75,12 +75,14 @@ export default function ItemSlots({ chapterId, items }) {
     <section aria-labelledby="slots-heading">
       <div className="flex items-baseline justify-between gap-4">
         <h2 id="slots-heading" className="text-[26px]">
-          The eight
+          The list
         </h2>
         <span className="gc-label text-ink/50">
-          {items.length} of {EIGHT}
+          {items.length} of up to {LIST_MAX}
         </span>
       </div>
+
+      <MixStrip items={items} />
 
       {items.length ? (
         <p className="mt-2 text-[15px] leading-[1.4] text-ink/55">
@@ -93,7 +95,7 @@ export default function ItemSlots({ chapterId, items }) {
 
       <ShopSearch
         chapterId={chapterId}
-        disabled={items.length >= EIGHT}
+        disabled={items.length >= LIST_MAX}
         onPick={(product) =>
           setDialog({
             mode: "add",
@@ -109,7 +111,7 @@ export default function ItemSlots({ chapterId, items }) {
       />
 
       <div className="mt-5 space-y-3">
-        {Array.from({ length: EIGHT }).map((_, index) => {
+        {Array.from({ length: Math.max(items.length + 1, LIST_MIN) }).map((_, index) => {
           const item = items[index];
           return item ? (
             <article key={item.id} className="border border-ink bg-paper p-4">
@@ -135,9 +137,12 @@ export default function ItemSlots({ chapterId, items }) {
 
                   <p className="mt-1 text-[19px] leading-[1.35] text-ink/85">{item.why}</p>
 
-                  <p className={`gc-label mt-2 ${answerTone(item.status)}`}>
-                    {answerLabel(item.status)}
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <p className="gc-label text-ink/45">{KIND_LABEL[item.kind] || "Carries"}</p>
+                    <p className={`gc-label ${answerTone(item.status)}`}>
+                      {answerLabel(item.status)}
+                    </p>
+                  </div>
 
                   <GivingControl chapterId={chapterId} item={item} />
 
@@ -185,7 +190,7 @@ export default function ItemSlots({ chapterId, items }) {
               key={`empty-${index}`}
               type="button"
               onClick={() => setDialog({ mode: "add" })}
-              disabled={items.length >= EIGHT}
+              disabled={items.length >= LIST_MAX}
               className="flex w-full items-center gap-3 border border-dashed border-ink/35 px-4 py-5 text-left transition-colors hover:border-ink hover:bg-paper disabled:hover:border-ink/35 disabled:hover:bg-transparent"
             >
               <span className="gc-spec w-6 shrink-0 text-ink/40">

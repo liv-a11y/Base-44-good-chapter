@@ -28,7 +28,7 @@ export default function SampleChapter({ chapter }) {
 
           <div>
             <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-3">
-              <span className="gc-label text-ink/60">Eight things</span>
+              <span className="gc-label text-ink/60">The list</span>
               <span className="gc-label text-ink/40">Sample</span>
             </div>
             <div className="grid grid-cols-2 gap-x-5 gap-y-8 pt-6 sm:grid-cols-4">

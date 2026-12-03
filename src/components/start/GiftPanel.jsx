@@ -4,8 +4,7 @@ import { suggestGifts } from "@/lib/gift-fns";
 import GiftCard from "@/components/start/GiftCard";
 import GapQueue from "@/components/start/GapQueue";
 import RecurringGaps from "@/components/start/RecurringGaps";
-
-const EIGHT = 8;
+import { LIST_MAX } from "@/lib/chapter-list";
 
 const spoken = (answers) =>
   [answers.alwaysWears, answers.rewatches, answers.neverBuys, answers.anchorIdea]
@@ -112,7 +111,7 @@ export default function GiftPanel({ answers, onChange, onBusy }) {
       <div className="flex items-baseline justify-between gap-3">
         <span className="gc-label text-ink/55">From the shop</span>
         <span className="gc-spec text-ink/40">
-          {String(items.length).padStart(2, "0")} of {String(EIGHT).padStart(2, "0")}
+          {String(items.length).padStart(2, "0")} of up to {String(LIST_MAX).padStart(2, "0")}
         </span>
       </div>
 

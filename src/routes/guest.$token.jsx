@@ -17,7 +17,7 @@ export const Route = createFileRoute("/guest/$token")({
       { title: `${loaderData?.person_name ?? "A chapter"} | Good Chapter Co.` },
       {
         name: "description",
-        content: "Eight things they read through and said yes to. Take the one you would most like to give.",
+        content: "A short list they read through and said yes to. Take the one you would most like to give.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -52,7 +52,7 @@ function GuestChapter() {
 
         {chapter.open ? (
           <p className="mt-6 max-w-[46ch] text-[21px] leading-[1.38] text-ink/85">
-            Eight things {first} read through and said yes to. Take one whole, or put something in
+            A short list {first} read through and said yes to. Take one whole, or put something in
             toward one that takes more than one person. Nothing here was picked from a catalogue.
           </p>
         ) : (

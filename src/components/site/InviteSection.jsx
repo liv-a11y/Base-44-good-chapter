@@ -20,7 +20,7 @@ const COPY = {
   },
   Consumer: {
     headline: "Start one for someone you know.",
-    line: "The move, the divorce, the first place alone. Eight things chosen for one person, and they approve every one before anyone else sees it.",
+    line: "The move, the divorce, the first place alone. A short list chosen for one person, and they approve every one before anyone else sees it.",
     noteLabel: "What is coming up for them?",
     notePlaceholder: "They are moving into their first place alone in March.",
   },
@@ -32,7 +32,7 @@ const COPY = {
   },
   "Founding partner: Real estate": {
     headline: "Make showing up part of the move.",
-    line: "Closing day is the easy part. A chapter is what a realtor hands over after it, eight things the person actually needs, approved by them before anyone else sees it.",
+    line: "Closing day is the easy part. A chapter is what a realtor hands over after it, a short list the person actually needs, approved by them before anyone else sees it.",
     noteLabel: "Who is the chapter usually for?",
     notePlaceholder: "Mostly first time buyers, settling in after closing.",
   },

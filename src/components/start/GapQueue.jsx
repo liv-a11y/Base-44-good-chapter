@@ -1,6 +1,6 @@
 /**
  * The concepts the shop does not carry for this chapter. They sit beside the
- * suggestions and never join the eight.
+ * suggestions and never join the list.
  */
 export default function GapQueue({ gaps }) {
   if (!gaps.length) return null;
@@ -13,7 +13,7 @@ export default function GapQueue({ gaps }) {
       </div>
 
       <p className="mt-2 text-[13px] leading-[1.4] text-ink/50">
-        Concepts only. None of this is in the shop today, and none of it goes into the eight.
+        Concepts only. None of this is in the shop today, and none of it goes into the list.
       </p>
 
       <ul className="mt-3 space-y-3">

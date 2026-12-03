@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { browseProducts, searchProducts, shopifyReady } from "@/lib/shopify.server";
+import { LIST_MAX, LIST_MIN } from "@/lib/chapter-list";
 
-const EIGHT = 8;
 const GAP_LIMIT = 2;
 
 const answers = z.object({
@@ -101,7 +101,7 @@ Return exactly six searches. Each is two to four words naming an object plus a m
 
 For each search, also write one short sentence of at most ten words saying why it suits this person, in the voice of someone who listened carefully. Plain sentences ending with a period. Never use em dashes. Never mention AI.`;
 
-const buildGapPrompt = (data, recurring, thin) => `You name product concepts for a small independent shop. The shop sells the things that go into a chapter: eight objects chosen by hand for one person.
+const buildGapPrompt = (data, recurring, thin) => `You name product concepts for a small independent shop. The shop sells the things that go into a chapter: a short list of objects chosen by hand for one person.
 
 Today the shop came up short${thin.length ? ` on these searches: ${thin.join(", ")}` : " and could not fill the chapter"}.
 
@@ -121,7 +121,7 @@ Rules:
 - Never repeat a concept from the list above word for word.
 - Never use em dashes. Never mention AI. Never claim the shop has this today.`;
 
-const buildPickPrompt = (data, shelf) => `You are choosing the eight objects in one person's chapter, from a shop's own shelf. Every object must come from the shelf below.
+const buildPickPrompt = (data, shelf) => `You are choosing the objects in one person's chapter, from a shop's own shelf. Every object must come from the shelf below.
 
 About the person:
 ${aboutPerson(data)}
@@ -129,7 +129,7 @@ ${aboutPerson(data)}
 The shelf, numbered. None of it was chosen for this person yet:
 ${shelf.map((product, index) => `${index + 1}. ${product.name}, $${product.price}`).join("\n")}
 
-Choose eight, in the order a person should meet them: the one that carries the chapter first, then the ones that fill in around it.
+Choose between ${LIST_MIN} and ${LIST_MAX}, in the order a person should meet them: the one that carries the chapter first, then the ones that fill in around it.
 
 For each choice:
 - index: the shelf number
@@ -137,7 +137,7 @@ For each choice:
 
 Rules:
 - Use each number once. Never name an object that is not on the shelf.
-- If the shelf holds fewer than eight you would stand behind, choose only those and stop.
+- If the shelf holds fewer than ${LIST_MIN} you would stand behind, choose only those and stop.
 - Plain sentences ending with a period. Never use em dashes. Never mention AI.`;
 
 const total = (data) =>
@@ -162,7 +162,7 @@ const recurringFrom = (rows) => {
   return [...counts.values()].sort((a, b) => b.count - a.count).slice(0, 6);
 };
 
-/** Concepts only: never a product, never one of the eight. */
+/** Concepts only: never a product, never one of the list. */
 async function nameGaps(service, data, recurring, thin) {
   const plan = await service.integrations.Core.InvokeLLM({
     prompt: buildGapPrompt(data, recurring, thin),
@@ -188,7 +188,7 @@ async function nameGaps(service, data, recurring, thin) {
 const SHELF_LIMIT = 24;
 
 /**
- * The eight are read as a set, not taken in the order the shop returned them:
+ * The list is read as a set, not taken in the order the shop returned them:
  * one pass over the whole shelf, ordered the way a person should meet it, each
  * with the reason it suits this person. Every number is checked against the
  * shelf, so nothing the shop does not carry can get in.
@@ -221,13 +221,13 @@ async function deepen(service, data, pool) {
       ...product,
       why: String(pick?.why || product.why || "").trim().slice(0, 200),
     });
-    if (chosen.length >= EIGHT) break;
+    if (chosen.length >= LIST_MAX) break;
   }
 
   // A read that comes back short is topped up from the shelf in order, so the
   // panel never thins out just because the model had less to say.
   for (const product of shelf) {
-    if (chosen.length >= EIGHT) break;
+    if (chosen.length >= LIST_MIN) break;
     if (used.has(product.id)) continue;
     used.add(product.id);
     chosen.push(product);
@@ -237,7 +237,7 @@ async function deepen(service, data, pool) {
 }
 
 /**
- * Eight things from the store, chosen from what the starter has answered so
+ * A short list from the store, chosen from what the starter has answered so
  * far, plus the concepts the shop could not answer. Suggestions only: nothing
  * is saved until the chapter is started.
  */
@@ -311,7 +311,7 @@ export const suggestGifts = createServerFn({ method: "POST" })
     // A shop that carries nothing matching the searches still has a shelf, and
     // it is read the same way, so nothing comes back without a reason.
     if (!pool.length) {
-      const shelf = await browseProducts(EIGHT * 2);
+      const shelf = await browseProducts(LIST_MAX * 2);
       pool = shelf
         .filter((product) => !cap || product.price <= cap)
         .map((product) => ({ ...product, why: "" }));
@@ -320,10 +320,10 @@ export const suggestGifts = createServerFn({ method: "POST" })
     const items = await deepen(service, data, pool);
 
     // Where the shop came up short, name the thing it should carry. Bounded to
-    // two concepts, and kept apart from the eight.
+    // two concepts, and kept apart from the list.
     const thin = found.filter((group) => !group.products.length).map((group) => group.query);
     let gaps = [];
-    if (items.length < EIGHT || thin.length) {
+    if (items.length < LIST_MIN || thin.length) {
       try {
         gaps = await nameGaps(service, data, recurring, thin);
       } catch {

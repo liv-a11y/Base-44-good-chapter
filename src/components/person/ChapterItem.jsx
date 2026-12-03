@@ -11,7 +11,7 @@ const ANSWER_WORDS = {
   declined: "Declined. It comes off the list.",
 };
 
-/** One of the eight, on the person's own link, with their approve or decline. */
+/** One of the list, on the person's own link, with their approve or decline. */
 export default function ChapterItem({ token, item, index, open, awaiting }) {
   const answer = useServerFn(answerItem);
   const saved = item.status === "approved" || item.status === "declined" ? item.status : "";

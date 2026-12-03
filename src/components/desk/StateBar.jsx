@@ -3,8 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { advanceChapter } from "@/lib/curator-fns";
 import { NEXT_STEP_LABELS } from "@/lib/chapter-types";
-
-const EIGHT = 8;
+import { LIST_MAX, LIST_MIN } from "@/lib/chapter-list";
 
 export default function StateBar({ chapter, itemCount }) {
   const router = useRouter();
@@ -15,7 +14,7 @@ export default function StateBar({ chapter, itemCount }) {
   const [error, setError] = useState("");
 
   const next = NEXT_STEP_LABELS[chapter.state];
-  const needsEight = next === "With the person" && itemCount !== EIGHT;
+  const listOff = next === "With the person" && (itemCount < LIST_MIN || itemCount > LIST_MAX);
   const accepted = (chapter.person_decision || "pending") === "accepted";
   const waitingOnPerson =
     !accepted && (chapter.state === "with_person_items" || chapter.state === "with_person_guests");
@@ -65,7 +64,7 @@ export default function StateBar({ chapter, itemCount }) {
           <button
             type="button"
             onClick={move}
-            disabled={busy || needsEight || waitingOnPerson}
+            disabled={busy || listOff || waitingOnPerson}
             className="gc-btn"
           >
             <span className="gc-btn-label">{busy ? "Moving" : `Move to ${next}`}</span>
@@ -73,8 +72,10 @@ export default function StateBar({ chapter, itemCount }) {
               →
             </span>
           </button>
-          {needsEight ? (
-            <p className="gc-label text-ink/50">The person sees eight items, not {itemCount}</p>
+          {listOff ? (
+            <p className="gc-label text-ink/50">
+              The person sees {LIST_MIN} to {LIST_MAX} items, not {itemCount}
+            </p>
           ) : null}
           {waitingOnPerson ? (
             <p className="gc-label max-w-[280px] text-right text-ink/50">

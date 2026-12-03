@@ -24,7 +24,7 @@ export default function PathStep({ form, update, onNext }) {
     <StartQuestion
       label="How it starts"
       question="Are you anchoring one gift, or working inside a set amount?"
-      hint="Either way the curator picks eight things by hand and the person approves every one. This only decides where the chapter begins."
+      hint="Either way the curator picks the list by hand and the person approves every one. This only decides where the chapter begins."
       canContinue={Boolean(form.path)}
       onSubmit={onNext}
     >

@@ -1,6 +1,6 @@
 {
   "name": "Item",
-  "description": "One of the eight things in a chapter, with the reason it was chosen.",
+  "description": "One thing in a chapter, with the reason it was chosen and what it does for the person.",
   "type": "object",
   "properties": {
     "chapter_id": {
@@ -29,6 +29,21 @@
     "why": {
       "type": "string",
       "description": "Why the curator chose this for this person."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "carries",
+        "relief",
+        "ongoing"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "default": "carries",
+      "description": "What it does in the list: carries the chapter, takes a chore off their plate, or keeps going after it arrives."
     },
     "giving_mode": {
       "type": "string",

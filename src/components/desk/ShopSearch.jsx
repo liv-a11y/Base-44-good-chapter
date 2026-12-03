@@ -107,7 +107,7 @@ export default function ShopSearch({ chapterId, onPick, disabled }) {
 
       {disabled ? (
         <p className="mt-2 text-[15px] leading-[1.4] text-ink/50">
-          Eight is the limit. Replace something to use a different product.
+          The list is full. Replace something to use a different product.
         </p>
       ) : null}
 

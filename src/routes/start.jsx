@@ -28,11 +28,11 @@ export const Route = createFileRoute("/start")({
       { title: "Start a chapter | Good Chapter Co." },
       {
         name: "description",
-        content: "Answer a few questions about the person. A curator builds eight things. Nothing is sent until they say yes.",
+        content: "Answer a few questions about the person. A curator builds a short list. Nothing is sent until they say yes.",
       },
       { property: "og:url", content: START_URL },
       { property: "og:title", content: "Start a chapter | Good Chapter Co." },
-      { property: "og:description", content: "Answer a few questions about the person. A curator builds eight things. Nothing is sent until they say yes." },
+      { property: "og:description", content: "Answer a few questions about the person. A curator builds a short list. Nothing is sent until they say yes." },
     ],
     links: [{ rel: "canonical", href: START_URL }],
   }),

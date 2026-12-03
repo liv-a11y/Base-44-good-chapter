@@ -14,7 +14,7 @@ export const Route = createFileRoute("/chapter/$token")({
       { title: `${loaderData?.person_name ?? "Your chapter"} | Good Chapter Co.` },
       {
         name: "description",
-        content: "Eight things chosen for you, one at a time, with a reason written next to each.",
+        content: "A short list chosen for you, one at a time, with a reason written next to each.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -40,7 +40,7 @@ function PersonChapter() {
         <p className="gc-label text-ink/50">{chapter.chapter_type}</p>
         <h1 className="gc-loud mt-4 text-[clamp(40px,8vw,84px)]">this is yours.</h1>
         <p className="mt-6 max-w-[46ch] text-[21px] leading-[1.38] text-ink/85">
-          {first}, eight things, chosen one at a time, each with the reason it was chosen for you.
+          {first}, a short list, chosen one at a time, each with the reason it was chosen for you.
           Read them in your own time. Nothing reaches your guests until you have answered.
         </p>
 

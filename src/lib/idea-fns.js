@@ -37,7 +37,7 @@ const IDEA = {
   required: ["concept", "detail", "category", "phrases", "reason"],
 };
 
-const buildPrompt = (chapter, search, history) => `You name one product concept for a small independent shop. The shop sells the things that go into a chapter: eight objects chosen by hand for one person.
+const buildPrompt = (chapter, search, history) => `You name one product concept for a small independent shop. The shop sells the things that go into a chapter: a short list of objects chosen by hand for one person.
 
 Today the shop has nothing that fits. Name the one thing it should start carrying.
 
@@ -64,7 +64,7 @@ Rules:
 
 /**
  * When the store has nothing for a search, the model names the closest thing it
- * should carry. An idea only: it is never added to the eight from here.
+ * should carry. An idea only: it is never added to the list from here.
  */
 export const suggestInventoryIdea = createServerFn({ method: "POST" })
   .middleware([requireUser])

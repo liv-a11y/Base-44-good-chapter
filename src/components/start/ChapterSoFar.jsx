@@ -48,7 +48,7 @@ export default function ChapterSoFar({ form }) {
       </dl>
 
       <p className="border-t border-ink/25 px-4 py-3 text-[13px] leading-[1.4] text-ink/50">
-        Nothing is sent until the curator builds the eight and the person says yes to them.
+        Nothing is sent until the curator builds the list and the person says yes to it.
       </p>
     </div>
   );
