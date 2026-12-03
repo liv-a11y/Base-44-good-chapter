@@ -87,11 +87,13 @@
 }
 
 @layer components {
+  /* Labels and eyebrows: the mono voice, never the reading serif in caps. */
   .gc-label {
-    font-family: var(--font-body);
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
     line-height: 1.4;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
@@ -114,9 +116,9 @@
 
   .gc-sticker {
     display: inline-block;
-    font-family: var(--font-body);
-    font-size: 13px;
-    letter-spacing: 0.24em;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     border: 1.5px solid #c2402f;
     border-radius: 0;
@@ -518,11 +520,11 @@
 /* Layout and label helpers the partner pages share. */
 @layer components {
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
     line-height: 1.25rem;
     font-weight: 400;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
   .site-container {
