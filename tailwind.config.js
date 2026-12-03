@@ -19,9 +19,9 @@ export default {
   		},
   		colors: {
   			// Lead four
-  			plaster: '#F8EBDA', // paper, the page
-  			paper: '#F1DDC0', // linen, card and panel fill
-  			linen: '#F1DDC0',
+  			plaster: '#F5EFE6', // paper, the page
+  			paper: '#F1E9DC', // linen, card and panel fill
+  			linen: '#F1E9DC',
   			ink: '#651C1A', // burgundy: all text, all borders
   			cobalt: '#284CD6', // go
   			clay: '#C2402F', // the tag mark and one loud band

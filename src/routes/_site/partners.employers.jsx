@@ -72,7 +72,7 @@ function EmployersPage() {
       <section className="border-b border-ink">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] md:gap-14 md:py-20">
           <div>
-            <p className="gc-label text-ink/65">For people and HR leaders</p>
+            <p className="gc-tag">For people and HR leaders</p>
             <h1 className="mt-6 max-w-[18ch] text-[34px] leading-[1.04] sm:text-[52px]">
               Company swag isn’t care. And life happens outside of maternity leave.
             </h1>
@@ -100,14 +100,14 @@ function EmployersPage() {
             alt="A kitchen on moving day with a citron kettle, dishes in a moving box, and keys on the counter."
             width={1200}
             height={800}
-            className="aspect-[3/2] w-full border border-ink object-cover"
+            className="aspect-[3/2] w-full object-cover"
           />
         </div>
       </section>
 
       <section aria-labelledby="gap-heading" className="bg-paper">
         <div className="mx-auto max-w-3xl px-6 py-14 md:py-20">
-          <p className="gc-label text-ink/65">The gap</p>
+          <p className="gc-tag">The gap</p>
           <h2
             id="gap-heading"
             className="mt-5 max-w-[24ch] text-[28px] leading-[1.06] sm:text-[40px]"
@@ -126,7 +126,7 @@ function EmployersPage() {
       </section>
 
       <section aria-labelledby="steps-heading" className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <p className="gc-label text-ink/65">How it works</p>
+        <p className="gc-tag">How it works</p>
         <h2 id="steps-heading" className="mt-5 max-w-[20ch] text-[28px] leading-[1.06] sm:text-[40px]">
           Four steps. Nobody asks.
         </h2>
@@ -151,7 +151,7 @@ function EmployersPage() {
       <section className="border-y border-ink">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 md:grid-cols-2 md:gap-16 md:py-20">
           <div>
-            <p className="gc-label text-ink/65">What you measure</p>
+            <p className="gc-tag">What you measure</p>
             <h2 className="mt-5 text-[26px] leading-[1.08] sm:text-[34px]">Four numbers. No names.</h2>
             <dl className="mt-8 border-t border-ink">
               {measures.map((m) => (
@@ -167,7 +167,7 @@ function EmployersPage() {
           </div>
 
           <div>
-            <p className="gc-label text-ink/65">Privacy</p>
+            <p className="gc-tag">Privacy</p>
             <h2 className="mt-5 text-[26px] leading-[1.08] sm:text-[34px]">
               Private by design, so HR can say yes.
             </h2>
@@ -188,7 +188,7 @@ function EmployersPage() {
       <section aria-labelledby="budget-heading" className="bg-paper">
         <div className="mx-auto grid max-w-6xl items-baseline gap-6 px-6 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-16 md:py-20">
           <div>
-            <p className="gc-label text-ink/65">The budget</p>
+            <p className="gc-tag">The budget</p>
             <h2
               id="budget-heading"
               className="mt-5 max-w-[18ch] text-[28px] leading-[1.06] sm:text-[40px]"
@@ -204,7 +204,7 @@ function EmployersPage() {
       </section>
 
       <section aria-labelledby="faq-heading" className="mx-auto max-w-3xl px-6 py-14 md:py-20">
-        <p className="gc-label text-ink/65">HR questions</p>
+        <p className="gc-tag">HR questions</p>
         <h2 id="faq-heading" className="mt-5 text-[26px] leading-[1.08] sm:text-[34px]">
           What people ask us first.
         </h2>

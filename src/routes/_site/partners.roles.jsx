@@ -45,7 +45,7 @@ function RolesPage() {
     <>
       <section className="border-b border-ink">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-          <p className="gc-label text-ink/65">Privacy and roles</p>
+          <p className="gc-tag">Privacy and roles</p>
           <h1 className="mt-6 max-w-[16ch] text-[36px] leading-[1.04] sm:text-[58px]">
             who sees what.
           </h1>

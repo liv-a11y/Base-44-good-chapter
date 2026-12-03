@@ -23,17 +23,17 @@ function RealEstatePage() {
     return (<>
       <section className="site-container grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
         <div>
-          <p className="eyebrow text-emphasis">Real estate agents</p>
+          <p className="gc-tag">Real estate agents</p>
           <h1 className="mt-6 max-w-[16ch] text-[34px] leading-[1.04] sm:text-[52px]">Nobody wants another branded cutting board.</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed">Your buyer just spent their savings on a down payment. They are sitting in an empty house with boxes and no lamps. A pen with your number on it is not the moment.</p>
-          <p className="mt-6 max-w-xl font-display text-2xl leading-snug">You anchor the first real object. Their friends fill the rest of the house.</p>
+          <p className="mt-6 max-w-[34rem] text-[19px] leading-[1.45] text-ink/85">Your buyer just spent their savings on a down payment. They are sitting in an empty house with boxes and no lamps. A pen with your number on it is not the moment.</p>
+          <p className="mt-6 max-w-[26rem] text-[24px] leading-[1.2]">You anchor the first real object. Their friends fill the rest of the house.</p>
         </div>
-        <img src={emptyRoom.url} alt="Two rooms side by side. One is furnished with a sofa, lamp, and plant. The other is empty with bare walls and an open door, and a person walks in carrying a yellow bag." width={1536} height={1024} className="aspect-[3/2] w-full rounded-[4px] border-2 border-foreground object-cover"/>
+        <img src={emptyRoom.url} alt="Two rooms side by side. One is furnished with a sofa, lamp, and plant. The other is empty with bare walls and an open door, and a person walks in carrying a yellow bag." width={1536} height={1024} className="aspect-[3/2] w-full object-cover"/>
       </section>
-      <section className="border-y-2 border-foreground">
+      <section className="border-y border-ink">
         <div className="site-container py-14">
-          <p className="eyebrow text-emphasis">How it works</p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl leading-tight sm:text-4xl">Closing day is a big chapter. The gift should live in the room, not a junk drawer.</h2>
+          <p className="gc-tag">How it works</p>
+          <h2 className="mt-5 max-w-[26ch] text-[28px] leading-[1.06] sm:text-[40px]">Closing day is a big chapter. The gift should live in the room, not a junk drawer.</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {steps.map(([n, t, c]) => (<div key={n} className="border-t border-ink pt-5">
                 <span className="gc-spec text-ink/55">{n}</span>

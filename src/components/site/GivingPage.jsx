@@ -59,12 +59,19 @@ const RULES = [
   },
 ];
 
+/** Three flat blocks: paper, clay, cobalt. No borders, no radius. */
+const TONES = [
+  { box: "bg-paper", label: "text-ink/55", title: "text-ink", body: "text-ink/85" },
+  { box: "bg-clay", label: "text-plaster/70", title: "text-plaster", body: "text-plaster/90" },
+  { box: "bg-cobalt", label: "text-plaster/70", title: "text-plaster", body: "text-plaster/90" },
+];
+
 export default function GivingPage() {
   return (
     <>
       <section className="border-b border-ink">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-          <p className="gc-label text-ink/65">Giving back</p>
+          <p className="gc-tag">Giving back</p>
           <h1 className="mt-6 max-w-[20ch] text-[34px] leading-[1.05] sm:text-[56px]">
             a share of every chapter goes to a nonprofit that knows it.
           </h1>
@@ -78,7 +85,7 @@ export default function GivingPage() {
       {/* The one story the page is built around. */}
       <section aria-labelledby="default-cause" className="bg-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] md:gap-16 md:py-20">
-          <div className="flex items-center justify-center border border-ink/25 bg-plaster p-10 md:min-h-[280px]">
+          <div className="flex items-center justify-center bg-paper p-10 md:min-h-[280px]">
             <Image
               src={GIVING_LOGOS.donorsChoose}
               alt="DonorsChoose logo"
@@ -87,7 +94,7 @@ export default function GivingPage() {
             />
           </div>
           <div>
-            <p className="gc-label text-ink/65">When no cause is picked</p>
+            <p className="gc-tag">When no cause is picked</p>
             <h2
               id="default-cause"
               className="mt-5 max-w-[24ch] text-[28px] leading-[1.06] sm:text-[40px]"
@@ -142,19 +149,22 @@ export default function GivingPage() {
         </p>
       </section>
 
-      <section aria-labelledby="rules-heading" className="border-y border-ink bg-paper">
+      <section aria-labelledby="rules-heading" className="border-y border-ink">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
           <h2 id="rules-heading" className="max-w-[24ch] text-[26px] leading-[1.1] sm:text-[34px]">
             how it works, in three rules.
           </h2>
-          <div className="mt-10 grid gap-8 border-t border-ink pt-7 md:grid-cols-3 md:gap-12">
-            {RULES.map((rule) => (
-              <div key={rule.number}>
-                <span className="gc-spec text-ink/55">{rule.number}</span>
-                <p className="mt-3 text-[22px] leading-[1.15]">{rule.title}</p>
-                <p className="mt-3 text-[18px] leading-[1.45] text-ink/85">{rule.body}</p>
-              </div>
-            ))}
+          <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+            {RULES.map((rule, index) => {
+              const tone = TONES[index % TONES.length];
+              return (
+                <div key={rule.number} className={`flex flex-col p-7 ${tone.box}`}>
+                  <span className={`gc-label ${tone.label}`}>{rule.number}</span>
+                  <p className={`mt-8 text-[28px] leading-[1.05] ${tone.title}`}>{rule.title}</p>
+                  <p className={`mt-4 text-[17px] leading-[1.45] ${tone.body}`}>{rule.body}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

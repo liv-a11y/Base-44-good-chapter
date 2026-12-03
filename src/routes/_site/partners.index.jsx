@@ -96,7 +96,7 @@ function PartnersPage() {
       <section className="border-b border-ink">
         <div className="mx-auto grid max-w-6xl items-end gap-10 px-6 py-14 md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] md:gap-16 md:py-20">
           <div>
-            <p className="gc-label text-ink/65">Partners</p>
+            <p className="gc-tag">Partners</p>
             <h1 className="mt-6 max-w-[15ch] text-[36px] leading-[1.04] sm:text-[62px]">
               You’re already in the room when life changes.
             </h1>
@@ -120,7 +120,7 @@ function PartnersPage() {
               </a>
             </div>
           </div>
-          <div className="border border-ink bg-paper p-3">
+          <div className="bg-paper p-3">
             <Image
               src={sampleProducts[0].photo}
               alt={sampleProducts[0].name ?? "A sample gift"}
@@ -133,7 +133,7 @@ function PartnersPage() {
       {/* Ink band: three steps, no cards. */}
       <section className="bg-ink text-plaster">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-          <p className="gc-label text-plaster/60">How it works</p>
+          <p className="gc-tag border-plaster/50 text-plaster">How it works</p>
           <div className="mt-10 grid gap-9 border-t border-plaster/40 pt-7 md:grid-cols-3 md:gap-12">
             {steps.map((step) => (
               <div key={step.n}>
@@ -166,7 +166,7 @@ function PartnersPage() {
               <Image
                 src={pathway.photo}
                 alt={pathway.alt}
-                className="aspect-[4/3] w-full border border-ink/15 object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
               <div>
                 <span className="gc-label text-clay">{pathway.label}</span>

@@ -7,9 +7,9 @@
 @layer base {
   :root {
     /* Paper and burgundy */
-    --background: 34 68% 91%; /* paper #F8EBDA */
+    --background: 36 43% 93%; /* paper #F5EFE6 */
     --foreground: 2 59% 25%; /* burgundy #651C1A */
-    --card: 36 64% 85%; /* linen #F1DDC0 */
+    --card: 37 43% 90%; /* linen #F1E9DC */
     --card-foreground: 2 59% 25%;
     --popover: 36 64% 85%;
     --popover-foreground: 2 59% 25%;
@@ -77,7 +77,7 @@
 
   ::selection {
     background: #651c1a;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   :focus-visible {
@@ -114,6 +114,20 @@
     letter-spacing: 0.1em;
   }
 
+  /* The section tag: a dashed clay box, the one mark that labels a slide. */
+  .gc-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c2402f;
+    border: 1px dashed #c2402f;
+    border-radius: 0;
+    padding: 4px 9px;
+  }
+
   .gc-sticker {
     display: inline-block;
     font-family: var(--font-mono);
@@ -138,7 +152,7 @@
     min-height: 48px;
     border-radius: 4px;
     background: #284cd6;
-    color: #f8ebda;
+    color: #f5efe6;
     font-family: var(--font-sans);
     font-weight: 700;
     font-size: 14px;
@@ -151,7 +165,7 @@
 
   .gc-btn:hover:not(:disabled) {
     background: #651c1a;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   .gc-btn:disabled {
@@ -169,18 +183,18 @@
 
   .gc-btn--quiet:hover:not(:disabled) {
     background: #651c1a;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   /* Reverse: on an ink band, where cobalt would sink. */
   .gc-btn--reverse {
-    background: #f8ebda;
+    background: #f5efe6;
     color: #651c1a;
   }
 
   .gc-btn--reverse:hover:not(:disabled) {
     background: #284cd6;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   .gc-btn-label {
@@ -216,12 +230,12 @@
   }
   .gc-flip-link:hover {
     background: #651c1a;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   .gc-input {
     width: 100%;
-    background: #f8ebda;
+    background: #f5efe6;
     border: 1.5px solid #651c1a;
     border-radius: 0;
     padding: 12px 14px;
@@ -255,7 +269,7 @@
     padding: 13px 16px;
     border: 1.5px solid #651c1a;
     border-radius: 0;
-    background: #f8ebda;
+    background: #f5efe6;
     color: #651c1a;
     font-size: 19px;
     line-height: 1.3;
@@ -263,12 +277,12 @@
   }
 
   .gc-option:hover {
-    background: #f1ddc0;
+    background: #f1e9dc;
   }
 
   .gc-option[aria-pressed="true"] {
     background: #651c1a;
-    color: #f8ebda;
+    color: #f5efe6;
   }
 
   /* Interview text: the agent talks in plain prose. */
@@ -312,7 +326,7 @@
 .gc-hero {
   position: relative;
   overflow: hidden;
-  background: #f8ebda;
+  background: #f5efe6;
 }
 
 .gc-hero-inner {
@@ -382,7 +396,7 @@
   border-bottom: none;
   border-radius: 0;
   overflow: hidden;
-  background: #f1ddc0;
+  background: #f1e9dc;
 }
 
 @keyframes gc-rise {
@@ -1066,7 +1080,7 @@
 
 .spec-page {
   min-height: 100vh;
-  background: #f8ebda;
+  background: #f5efe6;
   color: #651c1a;
 }
 
@@ -1081,7 +1095,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: #f8ebda;
+  background: #f5efe6;
   border-bottom: 1.5px solid #651c1a;
 }
 
