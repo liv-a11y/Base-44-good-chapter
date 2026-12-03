@@ -114,18 +114,22 @@
     letter-spacing: 0.1em;
   }
 
-  /* The section tag: a dashed clay box, the one mark that labels a slide. */
+  /* The section tag: a paper sticker with a dashed clay edge, set in the serif. */
   .gc-tag {
     display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.2;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 100;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-transform: lowercase;
     color: #c2402f;
-    border: 1px dashed #c2402f;
-    border-radius: 0;
-    padding: 4px 9px;
+    background: #fdf8f2;
+    border: 2px dashed #c2402f;
+    border-radius: 4px;
+    padding: 5px 11px;
+    transform: rotate(-1.5deg);
   }
 
   .gc-sticker {

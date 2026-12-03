@@ -7,7 +7,7 @@ export default function BrandsPage() {
       <section className="border-b border-ink">
         <div className="mx-auto grid min-h-[46vh] max-w-6xl content-center gap-10 px-6 py-14 md:grid-cols-[1.2fr_.8fr] md:items-end md:py-20">
           <div>
-            <p className="gc-label text-ink/65">Brands &amp; collaborations</p>
+            <p className="gc-tag">Brands &amp; collaborations</p>
             <h1 className="mt-5 max-w-4xl text-[34px] leading-[1.05] sm:text-[60px]">
               thoughtful products for real-life chapters
             </h1>

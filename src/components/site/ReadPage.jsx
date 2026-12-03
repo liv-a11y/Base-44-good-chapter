@@ -27,7 +27,7 @@ export default function ReadPage() {
           </div>
 
           <div>
-            <p className="gc-label text-ink/65">Essays · Cultural barriers</p>
+            <p className="gc-tag">Essays · Cultural barriers</p>
             <h1 className="mt-5 max-w-[16ch] text-[34px] leading-[1.05] sm:text-[56px]">
               the rules we are unlearning.
             </h1>

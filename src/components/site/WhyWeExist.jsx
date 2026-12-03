@@ -58,7 +58,7 @@ export default function WhyWeExist() {
         </div>
 
         <div>
-          <p className="gc-label text-ink/65">Why we exist</p>
+          <p className="gc-tag">Why we exist</p>
           <h2
             id="why-we-exist"
             className="mt-5 text-[36px] leading-[1.04] sm:text-[52px] lg:text-[62px]"

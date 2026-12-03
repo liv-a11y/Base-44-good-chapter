@@ -41,7 +41,7 @@ export default function SharingAccordion() {
   return (
     <section aria-labelledby="sharing-heading" className="border-t border-ink bg-plaster">
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <p className="gc-label text-ink/65">Realtors</p>
+        <p className="gc-tag">Realtors</p>
         <h2
           id="sharing-heading"
           className="mt-5 max-w-[22ch] text-[30px] leading-[1.05] sm:text-[46px]"

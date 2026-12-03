@@ -20,7 +20,7 @@ export default function HowItWorks() {
   return (
     <section className="border-y border-ink">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-28">
-        <p className="gc-label text-ink/65">How a chapter works</p>
+        <p className="gc-tag">How a chapter works</p>
         <h2 className="mt-5 max-w-3xl text-[34px] leading-[1.04] sm:text-[52px]">
           no list to write. no asking for yourself.
         </h2>

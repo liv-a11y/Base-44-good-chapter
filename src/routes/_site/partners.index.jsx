@@ -133,7 +133,7 @@ function PartnersPage() {
       {/* Ink band: three steps, no cards. */}
       <section className="bg-ink text-plaster">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-          <p className="gc-tag border-plaster/50 text-plaster">How it works</p>
+          <p className="gc-tag">How it works</p>
           <div className="mt-10 grid gap-9 border-t border-plaster/40 pt-7 md:grid-cols-3 md:gap-12">
             {steps.map((step) => (
               <div key={step.n}>

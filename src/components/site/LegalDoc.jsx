@@ -1,7 +1,7 @@
 export default function LegalDoc({ doc }) {
   return (
     <article className="mx-auto max-w-[68ch] px-6 py-14 md:py-20">
-      <p className="gc-label text-ink/65">Legal</p>
+      <p className="gc-tag">Legal</p>
       <h1 className="mt-5 text-[34px] leading-[1.05] sm:text-[52px]">{doc.title}</h1>
       <p className="mt-4 text-[15px] text-ink/60">{doc.updated}</p>
 

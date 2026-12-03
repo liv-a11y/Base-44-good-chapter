@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="border-b border-ink">
       <div className="mx-auto grid max-w-6xl items-end gap-10 px-6 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14 md:py-24">
         <div className="gc-step">
-          <p className="gc-label text-ink/65">Since 1924, nobody asks.</p>
+          <p className="gc-tag">Since 1924, nobody asks.</p>
           <h1 className="mt-7 max-w-5xl text-[42px] leading-[1.1] sm:text-[60px] lg:text-[84px]">
             you shouldn’t have to get married to get a{" "}
             <span

@@ -16,7 +16,7 @@ export default function GiftsSection() {
           />
         </div>
         <div>
-          <p className="gc-label text-ink/65">Where gifts come from</p>
+          <p className="gc-tag">Where gifts come from</p>
           <p className="mt-5 text-[28px] leading-[1.12] sm:text-[38px]">
             Gifts come directly from independent makers, trusted retailers, and friends of Good
             Chapter.
