@@ -42,7 +42,18 @@ function ChapterPage() {
             {CHAPTER_STATE_LABELS[chapter.state] || chapter.state}
           </p>
         </div>
-        <StateBar chapter={chapter} itemCount={items.length} />
+        <div className="flex flex-wrap items-center gap-5">
+          <StateBar chapter={chapter} itemCount={items.length} />
+          {chapter.person_token ? (
+            <Link
+              to="/m/chapter/$token"
+              params={{ token: chapter.person_token }}
+              className="gc-label gc-link pb-0.5"
+            >
+              Phone view
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
