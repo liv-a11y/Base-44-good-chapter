@@ -12,7 +12,7 @@ const ANSWER_WORDS = {
 };
 
 /** One of the list, on the person's own link, with their approve or decline. */
-export default function ChapterItem({ token, item, index, open, awaiting }) {
+export default function ChapterItem({ token, item, index, open, awaiting, onAnswered }) {
   const answer = useServerFn(answerItem);
   const saved = item.status === "approved" || item.status === "declined" ? item.status : "";
   const [status, setStatus] = useState(saved);
@@ -29,6 +29,7 @@ export default function ChapterItem({ token, item, index, open, awaiting }) {
         return;
       }
       setStatus(result.status);
+      onAnswered?.(result.status);
     } catch {
       setError("That did not save. Open your link again and try once more.");
     } finally {

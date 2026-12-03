@@ -109,6 +109,13 @@ function PersonChapter() {
         <p className="gc-label mt-12 text-ink/45">
           Keep this link to yourself. It is the only copy.
         </p>
+        <Link
+          to="/m/chapter/$token"
+          params={{ token }}
+          className="gc-label gc-link mt-6 inline-block"
+        >
+          Open the phone view
+        </Link>
       </main>
     </div>
   );

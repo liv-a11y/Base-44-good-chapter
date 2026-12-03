@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getGuestChapter, claimItem } from "@/lib/guest-fns";
 import { startGuestCheckout } from "@/lib/giving-fns";
@@ -109,6 +109,9 @@ function GuestChapter() {
           A friend started this. {first} approved every item here. Nobody asked.
         </p>
         <p className="gc-label mt-2 text-ink/35">Good Chapter Co.</p>
+        <Link to="/m/guest/$token" params={{ token }} className="gc-label gc-link mt-6 inline-block">
+          Open the phone view
+        </Link>
       </main>
     </div>
   );
