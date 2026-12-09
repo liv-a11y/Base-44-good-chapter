@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireUserRoute } from "@/lib/auth-middleware";
 
 const SCHEMA = {
   type: "object",
@@ -49,12 +50,14 @@ const frame = (name, email, details) =>
     .join("\n");
 
 /**
- * The interview's public profile tool. The starter is not signed in, so this
- * route is public on purpose: the input is bounded and one call is one request.
+ * The interview's public profile tool. The agent calls it as the person in the
+ * conversation, so a signed-in caller is required: it runs a web search about a
+ * named person on the service role and must not answer the open internet.
  * Findings are returned to the conversation and never stored.
  */
 export const Route = createFileRoute("/api/agent/find-profiles")({
   server: {
+    middleware: [requireUserRoute],
     handlers: {
       POST: async ({ request, context }) => {
         const body = await request.json().catch(() => null);
