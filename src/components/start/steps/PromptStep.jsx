@@ -28,7 +28,12 @@ export default function PromptStep({
         placeholder={placeholder}
         rows={4}
       />
-      <p className="gc-spec mt-2 text-right text-ink/50">{value.length} / 300</p>
+      <div className="mt-2 flex items-baseline justify-between gap-4">
+        <p className="text-[15px] leading-[1.4] text-ink/55">
+          Be weirdly specific. Specific is what makes it theirs.
+        </p>
+        <p className="gc-spec shrink-0 text-ink/50">{value.length} / 300</p>
+      </div>
     </StartQuestion>
   );
 }
