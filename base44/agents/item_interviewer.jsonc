@@ -12,7 +12,7 @@
       "tool_name": "find_profiles",
       "route_path": "/api/agent/find-profiles",
       "method": "post",
-      "description": "Look for public, indexed pages that might be the person's profiles, to tailor ideas. Use once, early, when a full name is known. Body: { name: string, email?: string, details?: string }. Returns { summary, candidates: [{ platform, label, url, signal, confidence }] }. Matches are possibilities only, never confirmed."
+      "description": "Look for public, indexed pages that might be the person's profiles. Body: { name, email?, details? }. Returns { summary, candidates }. Matches are possibilities only."
     }
   ],
   "context_files": [],
