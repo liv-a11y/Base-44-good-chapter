@@ -8,11 +8,11 @@ export default function PersonStep({ form, update, onNext, onBack }) {
   return (
     <StartQuestion
       label="The person"
-      question="Who is this chapter for?"
+      question="Who are we doing this for?"
       hint={
         person
-          ? `One person. ${person} gets a private link before anyone else, and decides who is on the guest list.`
-          : "One person. They will get a private link before anyone else does, and they decide what happens next."
+          ? `${person} sees all of this first, on a private link, and decides what happens next. No ambush. No surprise party.`
+          : "One person. They see all of this first, on a private link, and they decide what happens next. No ambush."
       }
       canContinue={canContinue}
       onSubmit={onNext}
