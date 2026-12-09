@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { chapterLabel } from "@/lib/chapter-types";
 
 const first = (name) => (name || "").trim().split(/\s+/)[0] || "The person";
 
@@ -36,7 +37,9 @@ export default function DoneStep({ result, form, onRestart }) {
         </div>
         <div className="flex items-baseline justify-between gap-4 border-b border-ink px-5 py-4">
           <span className="gc-label text-ink/60">Chapter</span>
-          <span className="text-[19px]">{form.chapterType}</span>
+          <span className="text-right text-[19px]">
+            {chapterLabel(form.chapterType, form.chapterName)}
+          </span>
         </div>
         <div className="flex items-baseline justify-between gap-4 border-b border-ink px-5 py-4">
           <span className="gc-label shrink-0 text-ink/60">How it starts</span>
