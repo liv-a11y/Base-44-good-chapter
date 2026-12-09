@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { startChapter } from "@/lib/server-fns";
-import { BUDGET_PATHS } from "@/lib/chapter-types";
+import { BUDGET_PATHS, chapterLabel } from "@/lib/chapter-types";
 import { questionsFor } from "@/lib/chapter-questions";
 import StartLayout from "@/components/start/StartLayout";
 import ChapterSoFar from "@/components/start/ChapterSoFar";
@@ -65,6 +65,7 @@ const EMPTY_FORM = {
   personName: "",
   personEmail: "",
   chapterType: "",
+  chapterName: "",
   alwaysWears: "",
   rewatches: "",
   neverBuys: "",
@@ -224,7 +225,7 @@ function StartPage() {
         alwaysWears: form.alwaysWears,
         rewatches: form.rewatches,
         neverBuys: form.neverBuys,
-        chapterType: form.chapterType,
+        chapterType: chapterLabel(form.chapterType, form.chapterName),
         anchorIdea: form.anchorIdea,
         cap: BUDGET_PATHS.includes(form.path) ? Number(form.poolAmount) || 0 : 0,
       }}
@@ -236,7 +237,9 @@ function StartPage() {
     />
   ) : null;
 
-  const trail = [form.personName.trim(), form.chapterType].filter(Boolean).join(" / ");
+  const trail = [form.personName.trim(), chapterLabel(form.chapterType, form.chapterName)]
+    .filter(Boolean)
+    .join(" / ");
 
   return (
     <StartLayout
