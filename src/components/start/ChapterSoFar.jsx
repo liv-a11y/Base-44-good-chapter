@@ -1,3 +1,5 @@
+import { chapterLabel } from "@/lib/chapter-types";
+
 const PATH_LABEL = {
   anchor_gift: "An anchor gift",
   employer_pool: "A pool from work",
@@ -9,7 +11,7 @@ export default function ChapterSoFar({ form }) {
 
   const rows = [
     ["The person", form.personName.trim()],
-    ["The chapter", form.chapterType],
+    ["The chapter", chapterLabel(form.chapterType, form.chapterName)],
     ["Starts with", PATH_LABEL[form.path] ?? ""],
     ["Guests", guests ? `${guests} named` : ""],
   ];
