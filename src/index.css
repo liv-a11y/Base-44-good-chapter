@@ -289,6 +289,55 @@
     color: #f5efe6;
   }
 
+  /* A chapter card: a colour band, a number, a title and one line. It lifts
+     off the page on hover and stays lifted, on its own colour, once picked. */
+  .gc-chapter {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid #651c1a;
+    border-radius: 0;
+    background: #f5efe6;
+    color: #651c1a;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .gc-chapter-band {
+    width: 12px;
+    flex-shrink: 0;
+    background: var(--tone, #651c1a);
+    border-right: 1.5px solid #651c1a;
+  }
+
+  .gc-chapter:hover {
+    background: #f1e9dc;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #651c1a;
+  }
+
+  .gc-chapter[aria-pressed="true"] {
+    background: #651c1a;
+    color: #f5efe6;
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--tone, #c2402f);
+  }
+
+  .gc-chapter--open {
+    border-style: dashed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gc-chapter {
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .gc-chapter:hover,
+    .gc-chapter[aria-pressed="true"] {
+      transform: none;
+    }
+  }
+
   /* Interview text: the agent talks in plain prose. */
   .gc-md p + p {
     margin-top: 12px;
