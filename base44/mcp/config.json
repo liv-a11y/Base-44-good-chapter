@@ -1,14 +1,3 @@
 {
-  "auth": "none",
-  "tools": {
-    "entity_overrides": {
-      "Chapter": { "operations": [] },
-      "Guest": { "operations": [] },
-      "Contribution": { "operations": [] },
-      "Claim": { "operations": [] },
-      "EditReason": { "operations": [] },
-      "Waitlist": { "operations": [] },
-      "User": { "operations": [] }
-    }
-  }
+  "auth": "oauth"
 }
