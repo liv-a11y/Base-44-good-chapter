@@ -7,7 +7,7 @@ import InterviewComposer from "@/components/interview/InterviewComposer";
  * One conversation with the interview agent, scoped to this setup session.
  * If it cannot open, the step still lets the starter continue.
  */
-export default function InterviewChat({ agentName, seedMessage, onPick, pickedName }) {
+export default function InterviewChat({ agentName, seedMessage, record, onPick, pickedName }) {
   const [conversation, setConversation] = useState(null);
   const [messages, setMessages] = useState([]);
   const [error, setError] = useState("");
@@ -22,7 +22,7 @@ export default function InterviewChat({ agentName, seedMessage, onPick, pickedNa
           agent_name: agentName,
           metadata: {
             name: "Chapter interview",
-            description: "Ideas for one chapter. Not the list.",
+            description: (record || "Ideas for one chapter. Not the list.").slice(0, 400),
           },
         });
         if (!alive) return;
