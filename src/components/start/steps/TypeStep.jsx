@@ -1,37 +1,98 @@
-import { Check } from "lucide-react";
 import StartQuestion from "@/components/start/StartQuestion";
 import { CHAPTER_TYPES } from "@/lib/chapter-types";
 
 /**
- * One line and one supporting colour per chapter. The line says what the
- * chapter is about, never what the person is. Colours are the brand's small
- * dose set: a band on the card, and the shadow once it is picked.
+ * Each chapter carries a dry line, a supporting colour, and a verdict that
+ * appears once it is picked, with the person's name in it. The jokes are on
+ * the gift industry and the milestones it bothers to notice. Never on the
+ * person.
  */
 const DETAILS = {
-  "First home, alone": { line: "Their own keys and their own rules.", tone: "#C1812B" },
-  Divorce: { line: "A new place, and one of everything.", tone: "#85522C" },
-  "Coming out": { line: "More themselves than they were last year.", tone: "#FF7A6B" },
-  "After a health scare": { line: "Ordinary days, back again.", tone: "#A3B298" },
-  "Moving in together": { line: "Two households and one set of drawers.", tone: "#E59A6C" },
-  "New city": { line: "Boxes everywhere, and nobody knows them yet.", tone: "#0B5B52" },
-  "New job": { line: "A new week to get dressed for.", tone: "#635728" },
-  "A big lifestyle change": { line: "Something stopped and something else started.", tone: "#C2402F" },
-  Adoption: { line: "The household just got bigger.", tone: "#C1812B" },
-  Retirement: { line: "Tuesdays belong to them now.", tone: "#A3B298" },
-  "Something else": { line: "None of these. The next three questions will tell us." },
+  "First home, alone": {
+    line: "One name on the deed.",
+    verdict: (n) => `${n} bought a house without a wedding. Nobody sent a toaster. Rude.`,
+    tone: "#C1812B",
+  },
+  Divorce: {
+    line: "The wedding got a registry. This did not.",
+    verdict: (n) => `The wedding got eight place settings. ${n} gets better ones this time.`,
+    tone: "#85522C",
+  },
+  "Coming out": {
+    line: "No aisle and no cake. Still a very big day.",
+    verdict: (n) => `${n} said it out loud. That beats a bridal shower.`,
+    tone: "#FF7A6B",
+  },
+  "After a health scare": {
+    line: "No balloons. No fruit basket.",
+    verdict: (n) => `${n} is still here. That deserves more than a card everyone signed.`,
+    tone: "#A3B298",
+  },
+  "Moving in together": {
+    line: "No ring required.",
+    verdict: (n) => `${n} merged two kitchens without a ceremony. It still counts.`,
+    tone: "#E59A6C",
+  },
+  "New city": {
+    line: "Left on purpose. Knows nobody. Yet.",
+    verdict: (n) => `${n} packed up a whole life. A group text is not enough.`,
+    tone: "#0B5B52",
+  },
+  "New job": {
+    line: "Out of the old place at last.",
+    verdict: (n) => `${n} got out. The old job gets nothing. ${n} gets a list.`,
+    tone: "#635728",
+  },
+  "A big lifestyle change": {
+    line: "Quit one thing. Started another.",
+    verdict: (n) => `${n} rewrote the whole plot. Somebody should clap.`,
+    tone: "#C2402F",
+  },
+  Adoption: {
+    line: "The family grew and no shower invite went out.",
+    verdict: (n) => `${n}'s house just got louder. Good.`,
+    tone: "#C1812B",
+  },
+  Retirement: {
+    line: "Decades in. A sheet cake will not cover it.",
+    verdict: (n) => `${n} is done. A break room sheet cake is an insult.`,
+    tone: "#A3B298",
+  },
+  "Something else": {
+    line: "Life did something we did not list.",
+    verdict: (n) => `${n} is off the map. Our favorite kind.`,
+  },
 };
 
+/** The milestones that already get a registry. Listed so we can cross them out. */
+const COVERED = ["Wedding", "Baby shower", "Engagement"];
+
+const first = (name) => (name || "").trim().split(/\s+/)[0] || "";
+
 export default function TypeStep({ form, update, onNext, onBack }) {
+  const person = first(form.personName);
+  const picked = DETAILS[form.chapterType];
+
   return (
     <StartQuestion
       label="The chapter"
-      question="Which chapter is this?"
-      hint="Pick the closest one. It only shapes the list. It does not label the person."
+      question={person ? `Which chapter is ${person} in?` : "Which chapter is this?"}
+      hint={`Pick the closest one. It shapes the list. It does not label ${person || "the person"}.`}
       canContinue={Boolean(form.chapterType)}
       onSubmit={onNext}
       onBack={onBack}
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="gc-label text-ink/50">Not on this list</span>
+        {COVERED.map((name) => (
+          <span key={name} className="gc-struck text-[18px] leading-none text-ink/60">
+            {name}
+          </span>
+        ))}
+        <span className="gc-tag">they have had enough.</span>
+      </div>
+
+      <div className="grid gap-3.5 sm:grid-cols-2">
         {CHAPTER_TYPES.map((type, index) => {
           const active = form.chapterType === type;
           const detail = DETAILS[type] ?? {};
@@ -47,16 +108,15 @@ export default function TypeStep({ form, update, onNext, onBack }) {
             >
               {open ? null : <span className="gc-chapter-band" aria-hidden="true" />}
               <span className="block min-w-0 flex-1 px-4 py-3.5">
-                <span className="flex items-center justify-between gap-3">
+                <span className="flex min-h-[30px] items-center justify-between gap-3">
                   <span className="gc-spec opacity-55">{String(index + 1).padStart(2, "0")}</span>
-                  <Check
-                    size={15}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                    className={active ? "shrink-0 opacity-100" : "shrink-0 opacity-0"}
-                  />
+                  {active ? (
+                    <span className="gc-tag gc-chapter-stamp" aria-hidden="true">
+                      this one.
+                    </span>
+                  ) : null}
                 </span>
-                <span className="mt-2 block font-heading text-[22px] leading-[1.12]">{type}</span>
+                <span className="mt-1.5 block font-heading text-[22px] leading-[1.12]">{type}</span>
                 {detail.line ? (
                   <span className="mt-1.5 block text-[16px] leading-[1.35] opacity-75">
                     {detail.line}
@@ -66,6 +126,17 @@ export default function TypeStep({ form, update, onNext, onBack }) {
             </button>
           );
         })}
+      </div>
+
+      <div className="mt-9 min-h-[104px]" aria-live="polite">
+        {picked?.verdict ? (
+          <div key={form.chapterType} className="gc-step border-l-2 border-clay pl-4">
+            <span className="gc-label text-clay">For the record</span>
+            <p className="gc-loud mt-2 text-[clamp(24px,3vw,32px)] leading-[1.08] text-ink">
+              {picked.verdict(person || "They")}
+            </p>
+          </div>
+        ) : null}
       </div>
     </StartQuestion>
   );
