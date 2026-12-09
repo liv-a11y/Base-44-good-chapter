@@ -300,8 +300,19 @@
     border-radius: 0;
     background: #f5efe6;
     color: #651c1a;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.18s ease,
-      color 0.18s ease;
+    transition: transform 0.16s ease, rotate 0.2s ease, box-shadow 0.16s ease,
+      background-color 0.18s ease, color 0.18s ease;
+  }
+
+  /* Pasted up by hand: no two cards sit quite straight. */
+  .gc-chapter:nth-child(3n + 1) {
+    rotate: -0.6deg;
+  }
+  .gc-chapter:nth-child(3n + 2) {
+    rotate: 0.5deg;
+  }
+  .gc-chapter:nth-child(3n) {
+    rotate: -0.25deg;
   }
 
   .gc-chapter-band {
@@ -313,6 +324,7 @@
 
   .gc-chapter:hover {
     background: #f1e9dc;
+    rotate: 0deg;
     transform: translate(-2px, -2px);
     box-shadow: 4px 4px 0 #651c1a;
   }
@@ -320,12 +332,28 @@
   .gc-chapter[aria-pressed="true"] {
     background: #651c1a;
     color: #f5efe6;
+    rotate: -1.4deg;
     transform: translate(-3px, -3px);
     box-shadow: 6px 6px 0 var(--tone, #c2402f);
   }
 
-  .gc-chapter--open {
+  .gc-chapter.gc-chapter--open {
     border-style: dashed;
+    rotate: 0deg;
+  }
+
+  /* The sticker slapped on the card that got picked. */
+  .gc-chapter-stamp {
+    font-size: 13px;
+    padding: 3px 9px;
+    transform: rotate(5deg);
+  }
+
+  /* Crossed out by hand, in clay. */
+  .gc-struck {
+    font-family: var(--font-heading);
+    text-decoration: line-through wavy #c2402f;
+    text-decoration-thickness: 1.5px;
   }
 
   @media (prefers-reduced-motion: reduce) {
