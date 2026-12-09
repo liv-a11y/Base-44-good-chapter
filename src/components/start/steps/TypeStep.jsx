@@ -1,5 +1,5 @@
 import StartQuestion from "@/components/start/StartQuestion";
-import { CHAPTER_TYPES } from "@/lib/chapter-types";
+import { CHAPTER_TYPES, OWN_CHAPTER } from "@/lib/chapter-types";
 
 /**
  * Each chapter carries a dry line, a supporting colour, and a verdict that
@@ -58,11 +58,18 @@ const DETAILS = {
     verdict: (n) => `${n} is done. A break room sheet cake is an insult.`,
     tone: "#A3B298",
   },
-  "Something else": {
-    line: "Life did something we did not list.",
-    verdict: (n) => `${n} is off the map. Our favorite kind.`,
+  // The eleventh card is the starter's to name. No colour of its own, no
+  // verdict from us: theirs are written below, around the name they give it.
+  [OWN_CHAPTER]: {
+    title: "Write your own.",
+    line: "Nobody approved the first ten either. Name this one yourself.",
   },
 };
+
+const ownVerdict = (n, name) =>
+  name
+    ? `${n} is in a chapter called ${name}. It counts because you said so.`
+    : `${n} is in a chapter nobody has named yet. Go on. Name it.`;
 
 /** The milestones that already get a registry. Listed so we can cross them out. */
 const COVERED = ["Wedding", "Baby shower", "Engagement"];
@@ -72,6 +79,11 @@ const first = (name) => (name || "").trim().split(/\s+/)[0] || "";
 export default function TypeStep({ form, update, onNext, onBack }) {
   const person = first(form.personName);
   const picked = DETAILS[form.chapterType];
+  const own = form.chapterType === OWN_CHAPTER;
+  const ownName = (form.chapterName || "").trim();
+  const verdict = own
+    ? ownVerdict(person || "They", ownName)
+    : picked?.verdict?.(person || "They");
 
   return (
     <StartQuestion
@@ -116,10 +128,14 @@ export default function TypeStep({ form, update, onNext, onBack }) {
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-1.5 block font-heading text-[22px] leading-[1.12]">{type}</span>
+                <span className="mt-1.5 block break-words font-heading text-[22px] leading-[1.12]">
+                  {open ? (active && ownName) || detail.title : type}
+                </span>
                 {detail.line ? (
                   <span className="mt-1.5 block text-[16px] leading-[1.35] opacity-75">
-                    {detail.line}
+                    {open && active && ownName
+                      ? "Named by you. That is how the other ten started too."
+                      : detail.line}
                   </span>
                 ) : null}
               </span>
@@ -128,12 +144,33 @@ export default function TypeStep({ form, update, onNext, onBack }) {
         })}
       </div>
 
+      {own ? (
+        <div className="gc-step mt-7">
+          <label htmlFor="chapter-name" className="gc-label text-ink/60">
+            What do you call it?
+          </label>
+          <input
+            id="chapter-name"
+            className="gc-input mt-2"
+            value={form.chapterName || ""}
+            onChange={(event) => update({ chapterName: event.target.value })}
+            placeholder="Sold the bakery"
+            autoComplete="off"
+            autoFocus
+            maxLength={60}
+          />
+          <p className="mt-2 text-[15px] leading-[1.4] text-ink/55">
+            Your words, as you wrote them. The curator builds from this.
+          </p>
+        </div>
+      ) : null}
+
       <div className="mt-9 min-h-[104px]" aria-live="polite">
-        {picked?.verdict ? (
+        {verdict ? (
           <div key={form.chapterType} className="gc-step border-l-2 border-clay pl-4">
             <span className="gc-label text-clay">For the record</span>
-            <p className="gc-loud mt-2 text-[clamp(24px,3vw,32px)] leading-[1.08] text-ink">
-              {picked.verdict(person || "They")}
+            <p className="gc-loud mt-2 break-words text-[clamp(24px,3vw,32px)] leading-[1.08] text-ink">
+              {verdict}
             </p>
           </div>
         ) : null}
