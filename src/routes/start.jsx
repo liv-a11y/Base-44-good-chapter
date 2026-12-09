@@ -42,16 +42,20 @@ export const Route = createFileRoute("/start")({
 /** Steps that show the live shop panel beside the question. */
 const PANEL_STEPS = ["prompt1", "prompt2", "prompt3", "anchor", "pool", "review"];
 
-/** A set amount skips the interview and the anchor. Everything else is shared. */
+/**
+ * A set amount skips the interview and the anchor. Everything else is shared.
+ * The person and the starter both come first, so nobody reaches the interview
+ * without a name and an email for each.
+ */
 const stepsFor = (path) => [
   "path",
   "person",
+  "starter",
   "type",
   "prompt1",
   "prompt2",
   "prompt3",
   ...(BUDGET_PATHS.includes(path) ? ["pool"] : ["interview", "anchor"]),
-  "starter",
   "guests",
   "review",
 ];
