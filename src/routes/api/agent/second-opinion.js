@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireUserRoute } from "@/lib/auth-middleware";
 
 /** The two models the interview can consult, by short name. */
 const MODELS = {
@@ -19,11 +20,13 @@ const frame = (question, details) =>
     .join("\n\n");
 
 /**
- * The interview's second opinion tool. The starter is not signed in, so this
- * route is public on purpose: the input is bounded and one call is one request.
+ * The interview's second opinion tool. The agent calls it as the person in the
+ * conversation, so a signed-in caller is required: it spends AI credits on the
+ * service role and must not answer the open internet.
  */
 export const Route = createFileRoute("/api/agent/second-opinion")({
   server: {
+    middleware: [requireUserRoute],
     handlers: {
       POST: async ({ request, context }) => {
         const body = await request.json().catch(() => null);
