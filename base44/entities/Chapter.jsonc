@@ -63,6 +63,10 @@
         "Something else"
       ]
     },
+    "chapter_custom_name": {
+      "type": "string",
+      "description": "The starter's own name for the chapter, when they picked Something else and wrote one. Their words, unedited."
+    },
     "starter_name": {
       "type": "string"
     },
