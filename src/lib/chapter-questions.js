@@ -1,3 +1,5 @@
+import { chapterLabel } from "@/lib/chapter-types";
+
 /**
  * The three setup questions, written for the chapter type. The wording is the
  * category's, the three answers land in the same fields, so the desk and the
@@ -236,7 +238,7 @@ export const interviewSeed = (form) => {
   const set = questionsFor(form.chapterType);
   return [
     `I am starting a chapter for ${form.personName || "a friend"}.`,
-    `The chapter is ${form.chapterType || "not chosen yet"}.`,
+    `The chapter is ${chapterLabel(form.chapterType, form.chapterName) || "not chosen yet"}.`,
     form.alwaysWears ? `What they always wear: ${form.alwaysWears}` : "",
     form.rewatches ? `What they rewatch: ${form.rewatches}` : "",
     form.neverBuys ? `What they would never buy themselves: ${form.neverBuys}` : "",
