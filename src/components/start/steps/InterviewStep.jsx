@@ -32,10 +32,10 @@ export default function InterviewStep({ form, update, onNext, onBack }) {
   return (
     <div className="gc-step">
       <span className="gc-label text-ink/55">The interview</span>
-      <h1 className="mt-4 text-[clamp(30px,4.4vw,48px)]">Anything else only you would know?</h1>
+      <h1 className="mt-4 text-[clamp(30px,4.4vw,48px)]">Now the things only you know about {person}.</h1>
       <p className="mt-4 max-w-[44ch] text-[21px] leading-[1.38] text-ink/85">
-        A few questions about {person}. What comes back is an idea, not the chapter. A curator still
-        builds the whole list, and {person} approves every one.
+        A few questions. No wrong answers, only boring ones. What comes back is an idea, not the
+        chapter. A curator still builds the whole list, and {person} approves every one.
       </p>
 
       {known ? (
