@@ -4,12 +4,21 @@ import InterviewChat from "@/components/interview/InterviewChat";
 import { interviewSeed } from "@/lib/chapter-questions";
 
 const first = (name) => (name || "").trim().split(/\s+/)[0] || "them";
+const emailOk = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((value || "").trim());
 
 export default function InterviewStep({ form, update, onNext, onBack }) {
   const person = first(form.personName);
   const [picked, setPicked] = useState(form.starterIdeas ? form.starterIdeas.split(":")[0] : "");
 
   const seedMessage = interviewSeed(form);
+
+  // The interview only opens once we know who is asking and who it is for.
+  const known =
+    form.personName.trim() &&
+    emailOk(form.personEmail) &&
+    form.starterName.trim() &&
+    emailOk(form.starterEmail);
+  const record = `Ideas for one chapter. Not the list. Started by ${form.starterName.trim()} (${form.starterEmail.trim()}) for ${form.personName.trim()} (${form.personEmail.trim()}).`;
 
   const keep = (idea) => {
     setPicked(idea.name);
@@ -29,19 +38,22 @@ export default function InterviewStep({ form, update, onNext, onBack }) {
         builds the whole list, and {person} approves every one.
       </p>
 
-      <p className="mt-6 max-w-[46ch] border-l border-clay pl-3 text-[15px] leading-[1.4] text-clay">
-        We are finding what we can about {person} so the ideas feel more like them. Only what is
-        already public. If nothing turns up, we carry on.
-      </p>
-
-      <div className="mt-5 border border-ink bg-linen/40 p-4 sm:p-5">
-        <InterviewChat
-          agentName="item_interviewer"
-          seedMessage={seedMessage}
-          onPick={keep}
-          pickedName={picked}
-        />
-      </div>
+      {known ? (
+        <div className="mt-6 border border-ink bg-linen/40 p-4 sm:p-5">
+          <InterviewChat
+            agentName="item_interviewer"
+            seedMessage={seedMessage}
+            record={record}
+            onPick={keep}
+            pickedName={picked}
+          />
+        </div>
+      ) : (
+        <p className="mt-6 max-w-[46ch] border-l border-clay pl-3 text-[15px] leading-[1.4] text-clay">
+          Go back and add a name and an email for you and for {person}. The interview opens after
+          that.
+        </p>
+      )}
 
       {picked ? (
         <p className="gc-label mt-4 text-clay">Kept: {picked}. The curator sees it with the chapter.</p>
