@@ -352,8 +352,8 @@
   /* Crossed out by hand, in clay. */
   .gc-struck {
     font-family: var(--font-heading);
-    text-decoration: line-through wavy #c2402f;
-    text-decoration-thickness: 1.5px;
+    text-decoration: line-through #c2402f;
+    text-decoration-thickness: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
