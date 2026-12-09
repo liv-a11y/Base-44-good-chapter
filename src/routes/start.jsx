@@ -92,6 +92,7 @@ function StartPage() {
   const [panelBusy, setPanelBusy] = useState(false);
 
   const cues = questionsFor(form.chapterType);
+  const about = form.personName.trim().split(/\s+/)[0] || "them";
   const steps = stepsFor(form.path);
   const current = steps[Math.min(step, steps.length - 1)];
 
@@ -151,7 +152,7 @@ function StartPage() {
   } else if (current === "prompt1") {
     screen = (
       <PromptStep
-        label="Prompt one of three"
+        label={`About ${about}, one of three`}
         question={cues.cues[0].question}
         hint={cues.cues[0].hint}
         placeholder={cues.cues[0].placeholder}
@@ -164,7 +165,7 @@ function StartPage() {
   } else if (current === "prompt2") {
     screen = (
       <PromptStep
-        label="Prompt two of three"
+        label={`About ${about}, two of three`}
         question={cues.cues[1].question}
         hint={cues.cues[1].hint}
         placeholder={cues.cues[1].placeholder}
@@ -177,7 +178,7 @@ function StartPage() {
   } else if (current === "prompt3") {
     screen = (
       <PromptStep
-        label="Prompt three of three"
+        label={`About ${about}, three of three`}
         question={cues.cues[2].question}
         hint={cues.cues[2].hint}
         placeholder={cues.cues[2].placeholder}
