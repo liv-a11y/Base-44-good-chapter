@@ -16,8 +16,10 @@ export const CHAPTER_TYPES = [
 export const OWN_CHAPTER = "Something else";
 
 /** What to call a chapter: the starter's own name for it when they gave one. */
-export const chapterLabel = (type, name) =>
-  type === OWN_CHAPTER && (name || "").trim() ? name.trim() : type || "";
+export const chapterLabel = (type, name) => {
+  if (type !== OWN_CHAPTER) return type || "";
+  return (name || "").trim() || "A chapter of their own";
+};
 
 /** How the starter opens the chapter: one gift they would give first, or an amount they build inside. */
 export const CHAPTER_PATHS = ["anchor_gift", "employer_pool", "realtor_budget"];
