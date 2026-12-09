@@ -29,7 +29,12 @@ export default function InterviewStep({ form, update, onNext, onBack }) {
         builds the whole list, and {person} approves every one.
       </p>
 
-      <div className="mt-8 border border-ink bg-linen/40 p-4 sm:p-5">
+      <p className="mt-6 max-w-[46ch] border-l border-clay pl-3 text-[15px] leading-[1.4] text-clay">
+        We are finding what we can about {person} so the ideas feel more like them. Only what is
+        already public. If nothing turns up, we carry on.
+      </p>
+
+      <div className="mt-5 border border-ink bg-linen/40 p-4 sm:p-5">
         <InterviewChat
           agentName="item_interviewer"
           seedMessage={seedMessage}
