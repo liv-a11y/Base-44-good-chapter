@@ -1,14 +1,17 @@
 import StartQuestion from "@/components/start/StartQuestion";
 
+const first = (name) => (name || "").trim().split(/\s+/)[0] || "";
+
 export default function StarterStep({ form, update, onNext, onBack }) {
+  const person = first(form.personName);
   const canContinue =
     form.starterName.trim().length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.starterEmail.trim());
 
   return (
     <StartQuestion
       label="From you"
-      question="Who should this come from?"
-      hint="Guests get one email. It comes from you, not from a store, so they know who thought of this."
+      question={person ? `And who is doing this for ${person}?` : "And who is behind this?"}
+      hint="Guests get one email. It comes from you, not from a store. You thought of this. Take the credit."
       canContinue={canContinue}
       onSubmit={onNext}
       onBack={onBack}
