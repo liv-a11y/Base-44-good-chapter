@@ -25,6 +25,9 @@ export default function AnswersPanel({ chapter, guests, reasons }) {
         <Field label="The person" value={chapter.person_name} />
         <Field label="Their email" value={chapter.person_email} />
         <Field label="Chapter type" value={chapter.chapter_type} />
+        {chapter.chapter_custom_name ? (
+          <Field label="What the starter calls it" value={chapter.chapter_custom_name} />
+        ) : null}
         <Field
           label="From"
           value={[chapter.starter_name, chapter.starter_email].filter(Boolean).join(" · ")}
