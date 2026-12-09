@@ -6,8 +6,27 @@
       "tool_name": "second_opinion",
       "route_path": "/api/agent/second-opinion",
       "method": "post",
-      "description": "Ask Claude or GPT for a fresh angle on gift ideas for this person. Use it only when the starter's answers are thin or your own ideas feel generic, at most once per conversation. Body: { model: \"claude\" or \"gpt\", question: string (the specific thing you want a fresh take on, under 600 characters), details: string (the real detail the starter gave, under 1200 characters) }. Returns { answer: string }."
+      "description": "Ask Claude or GPT for a fresh angle on gift ideas. Body: { model: \"claude\" or \"gpt\", question: string, details: string }. Returns { answer: string }."
     }
   ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
+  "whatsapp_greeting": null,
+  "telegram_greeting": null,
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "include_other_conversation_context": false,
+    "instructions": null
+  },
+  "voice_config": {
+    "voice_id": null
+  },
+  "emails_settings": null,
+  "allow_anonymous_access": false,
   "name": "item_interviewer"
 }
