@@ -40,7 +40,7 @@ export default function InterviewStep({ form, update, onNext, onBack }) {
       </p>
 
       {known ? (
-        <div className="mt-6 border border-ink bg-linen/40 p-4 sm:p-5">
+        <div className="mt-7 border border-ink bg-[#fdf8f2] p-4 shadow-[9px_9px_0_#651C1A] sm:p-5">
           <InterviewChat
             agentName="item_interviewer"
             seedMessage={seedMessage}
