@@ -17,6 +17,7 @@ export default function MessageBubble({ message, onPick, pickedName }) {
 
   return (
     <div className="max-w-[94%]">
+      {text ? <span className="gc-tag mb-2.5 px-2 py-0.5 text-[13px]">tag</span> : null}
       {text ? (
         <div className="gc-md border-l border-clay/60 pl-4 text-[17px] leading-[1.4]">
           <ReactMarkdown>{text}</ReactMarkdown>
