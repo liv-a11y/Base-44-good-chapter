@@ -12,6 +12,21 @@ export const CHAPTER_TYPES = [
   "Something else",
 ];
 
+/** One supporting colour per chapter, used wherever the chapter shows up. */
+export const CHAPTER_TONES = {
+  "First home, alone": "#C1812B",
+  Divorce: "#85522C",
+  "Coming out": "#FF7A6B",
+  "After a health scare": "#A3B298",
+  "Moving in together": "#E59A6C",
+  "New city": "#0B5B52",
+  "New job": "#635728",
+  "A big lifestyle change": "#C2402F",
+  Adoption: "#C1812B",
+  Retirement: "#A3B298",
+  "Something else": "#C2402F",
+};
+
 /** The one chapter the starter names in their own words. */
 export const OWN_CHAPTER = "Something else";
 
