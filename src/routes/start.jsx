@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { startChapter } from "@/lib/server-fns";
@@ -12,12 +12,17 @@ import TypeStep from "@/components/start/steps/TypeStep";
 import PromptStep from "@/components/start/steps/PromptStep";
 import StarterStep from "@/components/start/steps/StarterStep";
 import GuestsStep from "@/components/start/steps/GuestsStep";
-import InterviewStep from "@/components/start/steps/InterviewStep";
 import AnchorStep from "@/components/start/steps/AnchorStep";
 import PoolStep from "@/components/start/steps/PoolStep";
 import ReviewStep from "@/components/start/steps/ReviewStep";
 import DoneStep from "@/components/start/steps/DoneStep";
 import GiftPanel from "@/components/start/GiftPanel";
+
+// The interview brings the chat and its markdown renderer, about a fifth of this page's
+// script. Nobody reaches it before step eight, so it loads on the way there instead of
+// holding up the first click on step one.
+const loadInterview = () => import("@/components/start/steps/InterviewStep");
+const InterviewStep = lazy(loadInterview);
 
 /** The start flow lives on its own subdomain. */
 const START_URL = "https://start.goodchaptercollective.com";
@@ -95,6 +100,11 @@ function StartPage() {
   const about = form.personName.trim().split(/\s+/)[0] || "them";
   const steps = stepsFor(form.path);
   const current = steps[Math.min(step, steps.length - 1)];
+
+  // Fetch the interview quietly once the starter is a couple of steps in.
+  useEffect(() => {
+    if (step >= 2) loadInterview().catch(() => {});
+  }, [step]);
 
   const update = (patch) => setForm((value) => ({ ...value, ...patch }));
   const goNext = () => {
@@ -189,7 +199,11 @@ function StartPage() {
       />
     );
   } else if (current === "interview") {
-    screen = <InterviewStep form={form} update={update} onNext={goNext} onBack={goBack} />;
+    screen = (
+      <Suspense fallback={<p className="gc-label text-ink/45">Finding Tag</p>}>
+        <InterviewStep form={form} update={update} onNext={goNext} onBack={goBack} />
+      </Suspense>
+    );
   } else if (current === "anchor") {
     screen = <AnchorStep form={form} update={update} onNext={goNext} onBack={goBack} />;
   } else if (current === "pool") {
