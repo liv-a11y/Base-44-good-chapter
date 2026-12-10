@@ -7,6 +7,10 @@ import { Base44Scripts } from "base44:document";
 import { APP_ICON_COBALT } from "@/lib/brand-assets";
 import appCss from "@/index.css?url";
 
+// Linked here so the fonts start downloading alongside the stylesheet, not after it.
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,100&family=EB+Garamond:wght@400;500&family=DM+Sans:wght@700&family=DM+Mono:wght@400&display=swap";
+
 export const Route = createRootRoute({
   // Per-page <title>/meta come from each route's head(); this is the shared base.
   head: () => ({
@@ -22,6 +26,7 @@ export const Route = createRootRoute({
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: FONTS_URL },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: APP_ICON_COBALT },
     ],
