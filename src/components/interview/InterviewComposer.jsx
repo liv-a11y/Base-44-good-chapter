@@ -34,7 +34,7 @@ export default function InterviewComposer({ disabled, onSend }) {
         onClick={send}
         disabled={disabled || !text.trim()}
         aria-label="Send"
-        className="gc-label flex h-[56px] w-[56px] shrink-0 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-plaster disabled:opacity-35"
+        className="gc-label mb-1 mr-1 flex h-[56px] w-[56px] shrink-0 items-center justify-center border border-ink bg-cobalt text-plaster shadow-[4px_4px_0_#651C1A] transition-[transform,box-shadow,background-color] hover:bg-ink active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#651C1A] disabled:bg-transparent disabled:text-ink disabled:opacity-35 disabled:shadow-none"
       >
         <ArrowUp size={18} strokeWidth={1.8} />
       </button>
