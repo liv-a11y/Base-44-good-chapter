@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400,100&family=EB+Garamond:wght@400;500&family=DM+Sans:wght@700&family=DM+Mono:wght@400&display=swap");
+/* The fonts are linked from the document head (src/routes/__root.jsx), not imported here:
+   an @import makes the browser wait for this whole file before it even asks for them. */
 
 @tailwind base;
 @tailwind components;
