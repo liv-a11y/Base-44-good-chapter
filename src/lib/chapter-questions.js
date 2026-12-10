@@ -243,7 +243,7 @@ export const interviewSeed = (form) => {
     form.rewatches ? `What they rewatch: ${form.rewatches}` : "",
     form.neverBuys ? `What they would never buy themselves: ${form.neverBuys}` : "",
     `What I most want you to get at: ${set.dig}`,
-    "Ask what you need, one question at a time, two follow up questions at most, then suggest the three things.",
+    "Talk to me like a person. React to what I say, ask me one good question at a time, then suggest the three things.",
   ]
     .filter(Boolean)
     .join("\n");
