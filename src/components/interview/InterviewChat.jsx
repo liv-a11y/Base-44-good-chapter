@@ -105,11 +105,15 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
   };
 
   const thinking = messages.length > 0 && messages[messages.length - 1].role === "user";
+  // The opening brief is for the agent. The starter already answered those questions.
+  const shown = messages.filter(
+    (message, index) => !(index === 0 && message.role === "user" && message.content === seedMessage),
+  );
 
   return (
     <div>
       <div className="max-h-[46vh] min-h-[220px] space-y-5 overflow-y-auto pr-1 sm:max-h-[380px]">
-        {messages.map((message, index) => (
+        {shown.map((message, index) => (
           <MessageBubble
             key={message.id ?? index}
             message={message}
