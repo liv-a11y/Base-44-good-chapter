@@ -122,7 +122,7 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
           />
         ))}
         {starting || thinking ? (
-          <p className="gc-label text-ink/45">{starting ? "Opening" : "Thinking"}</p>
+          <p className="gc-label text-ink/45">{starting ? "Finding Tag" : "Tag is thinking"}</p>
         ) : null}
         <div ref={endRef} />
       </div>
