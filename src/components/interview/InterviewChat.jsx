@@ -3,9 +3,16 @@ import { base44 } from "@/api/base44Client";
 import MessageBubble from "@/components/interview/MessageBubble";
 import InterviewComposer from "@/components/interview/InterviewComposer";
 
+/** How much conversation a snapshot holds: more messages, or more of the reply. */
+const weight = (list) => list.reduce((sum, message) => sum + 1 + (message.content?.length ?? 0), 0);
+
 /**
  * One conversation with the interview agent, scoped to this setup session.
  * If it cannot open, the step still lets the starter continue.
+ *
+ * Replies arrive two ways. The live subscription streams them, but it does not
+ * reach a starter who is not signed in, so the conversation is also read back
+ * on a short timer while a reply is owed. Whichever holds more wins.
  */
 export default function InterviewChat({ agentName, seedMessage, record, onPick, pickedName }) {
   const [conversation, setConversation] = useState(null);
@@ -13,6 +20,11 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(true);
   const endRef = useRef(null);
+  const owed = useRef(false);
+  const lastWeight = useRef(-1);
+
+  const take = (next) =>
+    setMessages((current) => (weight(next) >= weight(current) ? next : current));
 
   useEffect(() => {
     let alive = true;
@@ -28,6 +40,7 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
         if (!alive) return;
         setConversation(created);
         await base44.agents.addMessage(created, { role: "user", content: seedMessage });
+        owed.current = true;
       } catch {
         if (alive) {
           setError("The interview will not open right now. You can keep going and still start the chapter.");
@@ -44,9 +57,35 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
   useEffect(() => {
     if (!conversation?.id) return;
     const unsubscribe = base44.agents.subscribeToConversation(conversation.id, (data) => {
-      setMessages(data.messages ?? []);
+      take(data.messages ?? []);
     });
     return () => unsubscribe();
+  }, [conversation?.id]);
+
+  useEffect(() => {
+    if (!conversation?.id) return;
+    let alive = true;
+    const read = async () => {
+      if (!owed.current) return;
+      try {
+        const fresh = await base44.agents.getConversation(conversation.id);
+        if (!alive) return;
+        const list = fresh?.messages ?? [];
+        take(list);
+        // Done once the agent has answered and the answer has stopped growing.
+        const size = weight(list);
+        const answered = list.length > 0 && list[list.length - 1].role !== "user";
+        if (answered && size === lastWeight.current) owed.current = false;
+        lastWeight.current = size;
+      } catch {
+        // The next tick tries again.
+      }
+    };
+    const timer = setInterval(read, 2000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
   }, [conversation?.id]);
 
   useEffect(() => {
@@ -57,7 +96,9 @@ export default function InterviewChat({ agentName, seedMessage, record, onPick, 
     if (!conversation) return;
     setError("");
     try {
+      setMessages((current) => [...current, { role: "user", content: text }]);
       await base44.agents.addMessage(conversation, { role: "user", content: text });
+      owed.current = true;
     } catch {
       setError("That did not send. Try once more.");
     }
