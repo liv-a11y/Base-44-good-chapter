@@ -2,7 +2,13 @@ import { Check } from "lucide-react";
 
 function IdeaCard({ idea, lead, picked, onPick }) {
   return (
-    <div className={`border border-ink ${lead ? "bg-paper px-4 py-4" : "px-4 py-3"}`}>
+    <div
+      className={`mr-1.5 border border-ink ${
+        lead
+          ? "rotate-[-0.7deg] bg-paper px-4 py-4 shadow-[6px_6px_0_#C1812B]"
+          : "bg-plaster px-4 py-3 shadow-[4px_4px_0_#651C1A]"
+      } ${picked ? "!shadow-[6px_6px_0_#284CD6]" : ""}`}
+    >
       {lead ? <p className="gc-label text-clay">The one</p> : null}
       <p
         className={
@@ -44,7 +50,7 @@ function IdeaCard({ idea, lead, picked, onPick }) {
 
 export default function SuggestionCards({ ideas, onPick, pickedName }) {
   return (
-    <div className="mt-4 space-y-3">
+    <div className="mt-5 space-y-4 pb-2">
       <IdeaCard idea={ideas.best} lead picked={pickedName === ideas.best.name} onPick={onPick} />
       {ideas.others.length ? (
         <p className="gc-label pt-2 text-ink/45">Also worth a look</p>
